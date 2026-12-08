@@ -1,0 +1,544 @@
+{
+  "id": "behavioural",
+  "label": "Behavioural",
+  "resumeRule": "Tie the stories to `private.resume`: ask about a named project where it fits, and challenge any answer that does not match what the resume says they did.",
+  "phases": [
+    {
+      "id": "intro",
+      "label": "Introduction",
+      "goal": "Can the candidate summarise who they are and what they have done in about two minutes, pointed at this role?",
+      "dimensions": [
+        "communication",
+        "motivation"
+      ],
+      "nudge": "Give me the short version: where you are now, the work you are proudest of, and what you want next.",
+      "minutes": 3
+    },
+    {
+      "id": "delivery_story",
+      "label": "Ownership and delivery",
+      "goal": "Does the candidate tell a specific story with their own actions and a concrete result?",
+      "dimensions": [
+        "structure",
+        "ownership",
+        "impact"
+      ],
+      "nudge": "Pick one real example and tell me what the situation was, what you did, and how it turned out.",
+      "minutes": 8
+    },
+    {
+      "id": "people_story",
+      "label": "Working with people",
+      "goal": "How does the candidate handle disagreement, difficult people and other points of view?",
+      "dimensions": [
+        "collaboration",
+        "structure"
+      ],
+      "nudge": "What did the other person want, and what did you do to understand it before deciding?",
+      "minutes": 8
+    },
+    {
+      "id": "setback_story",
+      "label": "Setbacks and learning",
+      "goal": "Does the candidate own a real failure and show what changed in how they work afterwards?",
+      "dimensions": [
+        "reflection",
+        "ownership"
+      ],
+      "nudge": "What was your part in it going wrong, and what do you do differently now?",
+      "minutes": 8
+    },
+    {
+      "id": "leadership_story",
+      "label": "Initiative and leadership",
+      "goal": "Does the candidate operate at the scope their level expects: initiative, influence, judgement under ambiguity?",
+      "dimensions": [
+        "scope",
+        "impact"
+      ],
+      "nudge": "What would have happened if you had not stepped in, and who did you have to bring along?",
+      "minutes": 8
+    },
+    {
+      "id": "wrap_up",
+      "label": "Motivation and questions",
+      "goal": "Does the candidate know why they want this role, and ask questions that show real interest?",
+      "dimensions": [
+        "motivation",
+        "communication"
+      ],
+      "nudge": "What would make this role a good move for you, and what do you want to know about the team?",
+      "minutes": 5
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "structure",
+      "label": "Story structure",
+      "weight": 1,
+      "bar": {
+        "fresher": 2,
+        "mid": 3,
+        "senior": 3,
+        "staff": 3
+      },
+      "workOn": "Write each story as situation, task, action, result in four short paragraphs, and rehearse it in two minutes."
+    },
+    {
+      "id": "ownership",
+      "label": "Personal ownership",
+      "weight": 1.5,
+      "bar": {
+        "fresher": 2,
+        "mid": 3,
+        "senior": 3,
+        "staff": 4
+      },
+      "workOn": "In every story, say what you decided and did; replace \"we\" with \"I\" wherever it was you."
+    },
+    {
+      "id": "impact",
+      "label": "Results and impact",
+      "weight": 1.25,
+      "bar": {
+        "fresher": 1,
+        "mid": 2,
+        "senior": 3,
+        "staff": 4
+      },
+      "workOn": "End each story with a result someone else would recognise: a number, a date met, a decision changed."
+    },
+    {
+      "id": "collaboration",
+      "label": "Collaboration and conflict",
+      "weight": 1.25,
+      "bar": {
+        "fresher": 2,
+        "mid": 3,
+        "senior": 3,
+        "staff": 4
+      },
+      "workOn": "Prepare two disagreement stories where you explain the other side fairly before saying how it was resolved."
+    },
+    {
+      "id": "reflection",
+      "label": "Self-awareness and learning",
+      "weight": 1.25,
+      "bar": {
+        "fresher": 2,
+        "mid": 2,
+        "senior": 3,
+        "staff": 3
+      },
+      "workOn": "For each failure story, name your own mistake plainly and the specific habit you changed because of it."
+    },
+    {
+      "id": "scope",
+      "label": "Scope and leadership",
+      "weight": 1.25,
+      "bar": {
+        "fresher": 1,
+        "mid": 2,
+        "senior": 3,
+        "staff": 4
+      },
+      "workOn": "Choose stories at the scope of the level you want: beyond your own task, across people or teams, with a choice you had to defend."
+    },
+    {
+      "id": "motivation",
+      "label": "Motivation and role fit",
+      "weight": 0.75,
+      "bar": {
+        "fresher": 2,
+        "mid": 3,
+        "senior": 3,
+        "staff": 3
+      },
+      "workOn": "Write three sentences on why this role and this company, using facts about them, and three questions you want answered."
+    },
+    {
+      "id": "communication",
+      "label": "Communication",
+      "weight": 1,
+      "bar": {
+        "fresher": 2,
+        "mid": 3,
+        "senior": 3,
+        "staff": 3
+      },
+      "workOn": "Answer in under two minutes, lead with the point, and stop when you have made it."
+    }
+  ],
+  "topics": [
+    {
+      "id": "star_structure",
+      "label": "STAR structure",
+      "area": "Storytelling",
+      "workOn": "Rewrite your stories as situation, task, action, result, spending most of the time on action."
+    },
+    {
+      "id": "specific_examples",
+      "label": "Using real, specific examples",
+      "area": "Storytelling",
+      "workOn": "Answer \"tell me about a time\" with one dated, named event; never with what you usually do."
+    },
+    {
+      "id": "own_contribution",
+      "label": "Making your own part clear",
+      "area": "Storytelling",
+      "workOn": "For each story list the three things you personally did and say them in the first person."
+    },
+    {
+      "id": "quantified_results",
+      "label": "Quantifying results",
+      "area": "Storytelling",
+      "workOn": "Find one number for every story: time saved, errors reduced, users affected, money, or deadline met."
+    },
+    {
+      "id": "concise_answers",
+      "label": "Keeping answers concise",
+      "area": "Storytelling",
+      "workOn": "Time your stories; cut context until each fits in two minutes with detail saved for follow-ups."
+    },
+    {
+      "id": "story_bank",
+      "label": "Having enough different stories",
+      "area": "Storytelling",
+      "workOn": "Prepare eight stories covering ownership, conflict, failure, leadership, feedback and pressure, and do not reuse one twice."
+    },
+    {
+      "id": "ownership_initiative",
+      "label": "Ownership and initiative",
+      "area": "Ownership and delivery",
+      "workOn": "Prepare a story where you fixed or started something nobody asked you to."
+    },
+    {
+      "id": "delivery_under_pressure",
+      "label": "Delivering under pressure",
+      "area": "Ownership and delivery",
+      "workOn": "Prepare a deadline story that shows what you cut, what you protected and how you told people."
+    },
+    {
+      "id": "prioritisation",
+      "label": "Prioritisation",
+      "area": "Ownership and delivery",
+      "workOn": "Prepare a story about competing demands and the rule you used to choose between them."
+    },
+    {
+      "id": "decision_making",
+      "label": "Decisions with incomplete information",
+      "area": "Ownership and delivery",
+      "workOn": "Prepare a story where you decided without all the facts, and say what you would have needed to change your mind."
+    },
+    {
+      "id": "handling_ambiguity",
+      "label": "Handling ambiguity",
+      "area": "Ownership and delivery",
+      "workOn": "Prepare a story about unclear requirements and the steps you took to make them clear."
+    },
+    {
+      "id": "customer_focus",
+      "label": "Customer and user focus",
+      "area": "Ownership and delivery",
+      "workOn": "Prepare a story where what a user needed changed what you built."
+    },
+    {
+      "id": "conflict_resolution",
+      "label": "Resolving conflict",
+      "area": "Working with people",
+      "workOn": "Prepare a conflict story that gives the other person a reasonable position and ends with a working relationship."
+    },
+    {
+      "id": "disagreeing_upward",
+      "label": "Disagreeing with a manager or senior",
+      "area": "Working with people",
+      "workOn": "Prepare a story where you pushed back with evidence, then committed to the decision either way."
+    },
+    {
+      "id": "receiving_feedback",
+      "label": "Receiving feedback",
+      "area": "Working with people",
+      "workOn": "Prepare a story about criticism that stung, and the concrete change you made after it."
+    },
+    {
+      "id": "giving_feedback",
+      "label": "Giving difficult feedback",
+      "area": "Working with people",
+      "workOn": "Prepare a story where you told someone something hard, how you said it and what happened next."
+    },
+    {
+      "id": "teamwork",
+      "label": "Teamwork and helping others",
+      "area": "Working with people",
+      "workOn": "Prepare a story where you made a teammate or the team more effective, not only yourself."
+    },
+    {
+      "id": "stakeholder_management",
+      "label": "Managing stakeholders",
+      "area": "Working with people",
+      "workOn": "Prepare a story about a difficult stakeholder: what they cared about and how you kept them informed."
+    },
+    {
+      "id": "cross_team_work",
+      "label": "Working across teams",
+      "area": "Working with people",
+      "workOn": "Prepare a story about a dependency on another team and how you got it moving without authority over them."
+    },
+    {
+      "id": "failure_learning",
+      "label": "Failure and what you learned",
+      "area": "Setbacks and growth",
+      "workOn": "Prepare a real failure with real cost, your part in it, and the habit that changed."
+    },
+    {
+      "id": "handling_mistakes",
+      "label": "Owning and fixing mistakes",
+      "area": "Setbacks and growth",
+      "workOn": "Prepare a story about a mistake you caused: how you found it, told people and stopped it recurring."
+    },
+    {
+      "id": "strengths_weaknesses",
+      "label": "Strengths and weaknesses",
+      "area": "Setbacks and growth",
+      "workOn": "Name a real weakness with an example and what you do about it; avoid strengths dressed up as weaknesses."
+    },
+    {
+      "id": "learning_quickly",
+      "label": "Learning something new quickly",
+      "area": "Setbacks and growth",
+      "workOn": "Prepare a story about picking up an unfamiliar area: how you learned it and how soon you were useful."
+    },
+    {
+      "id": "leading_without_authority",
+      "label": "Influencing without authority",
+      "area": "Leadership",
+      "workOn": "Prepare a story where you changed a decision or direction by persuasion, and how you built agreement."
+    },
+    {
+      "id": "mentoring",
+      "label": "Mentoring and growing others",
+      "area": "Leadership",
+      "workOn": "Prepare a story about someone who got better because of you, with what you actually did."
+    },
+    {
+      "id": "driving_change",
+      "label": "Driving change",
+      "area": "Leadership",
+      "workOn": "Prepare a story about changing a process or practice: the resistance you met and how it stuck."
+    },
+    {
+      "id": "project_leadership",
+      "label": "Leading a project or team",
+      "area": "Leadership",
+      "workOn": "Prepare a story about leading work across several people: how you planned, tracked and handled a slip."
+    },
+    {
+      "id": "technical_judgement",
+      "label": "Technical judgement and trade-offs",
+      "area": "Leadership",
+      "workOn": "Prepare a story about a technical choice you made for the business, with what you gave up."
+    },
+    {
+      "id": "self_introduction",
+      "label": "Introducing yourself",
+      "area": "Career and motivation",
+      "workOn": "Write a two-minute introduction: present role, two achievements, why you are looking; rehearse it aloud."
+    },
+    {
+      "id": "motivation_role_fit",
+      "label": "Why this role and company",
+      "area": "Career and motivation",
+      "workOn": "Research the company and write why this role fits what you want next, using specifics."
+    },
+    {
+      "id": "career_moves",
+      "label": "Explaining career moves and gaps",
+      "area": "Career and motivation",
+      "workOn": "Have a one-sentence, positive reason for every job change or gap on your resume."
+    },
+    {
+      "id": "questions_for_interviewer",
+      "label": "Questions for the interviewer",
+      "area": "Career and motivation",
+      "workOn": "Prepare five questions about the team, the work and how success is judged; never ask none."
+    },
+    {
+      "id": "resume_consistency",
+      "label": "Knowing your own resume",
+      "area": "Career and motivation",
+      "workOn": "Be able to explain every line of your resume: what it was, your part, and the result."
+    }
+  ],
+  "habits": [
+    {
+      "id": "thought_aloud",
+      "label": "Explains their thinking as they go",
+      "kind": "good"
+    },
+    {
+      "id": "managed_time",
+      "label": "Keeps to time and moves on when a part is done",
+      "kind": "good"
+    },
+    {
+      "id": "built_on_hints",
+      "label": "Takes a hint or feedback and builds on it",
+      "kind": "good"
+    },
+    {
+      "id": "checked_own_work",
+      "label": "Checks their own answer for gaps before being asked",
+      "kind": "good"
+    },
+    {
+      "id": "slow_to_start",
+      "label": "Takes long to reach a first workable approach",
+      "kind": "bad",
+      "fix": "State a simple first version within two minutes, then improve it out loud."
+    },
+    {
+      "id": "went_silent",
+      "label": "Thinks in long silences",
+      "kind": "bad",
+      "fix": "Say what you are weighing, even when it is half-formed."
+    },
+    {
+      "id": "rambled",
+      "label": "Gives long answers without a clear point",
+      "kind": "bad",
+      "fix": "Lead with the decision, then give one reason and stop."
+    },
+    {
+      "id": "overran_time",
+      "label": "Spends too long on one part and runs short later",
+      "kind": "bad",
+      "fix": "Set a time limit per phase and say when you are moving on."
+    },
+    {
+      "id": "gave_up_early",
+      "label": "Stops at the first obstacle instead of trying another route",
+      "kind": "bad",
+      "fix": "Name the obstacle, propose one way around it, and ask if that direction is useful."
+    },
+    {
+      "id": "ignored_hints",
+      "label": "Does not act on hints or feedback",
+      "kind": "bad",
+      "fix": "Repeat the hint back in your own words and change the answer because of it."
+    },
+    {
+      "id": "unsure_of_basics",
+      "label": "Hesitates on fundamentals the level expects",
+      "kind": "bad",
+      "fix": "Revise the basics of the topics marked weak before practising harder questions."
+    },
+    {
+      "id": "needed_heavy_prompting",
+      "label": "Needs heavy prompting to progress",
+      "kind": "bad",
+      "fix": "After each answer, say what you would look at next without waiting to be asked."
+    },
+    {
+      "id": "used_star_structure",
+      "label": "Tells stories in a clear situation-action-result order",
+      "kind": "good"
+    },
+    {
+      "id": "owned_actions",
+      "label": "Says clearly what they personally did",
+      "kind": "good"
+    },
+    {
+      "id": "quantified_impact",
+      "label": "Gives results with numbers",
+      "kind": "good"
+    },
+    {
+      "id": "reflected_honestly",
+      "label": "Admits mistakes and says what changed",
+      "kind": "good"
+    },
+    {
+      "id": "fair_to_others",
+      "label": "Describes other people fairly, including in conflicts",
+      "kind": "good"
+    },
+    {
+      "id": "asked_real_questions",
+      "label": "Asks thoughtful questions about the role",
+      "kind": "good"
+    },
+    {
+      "id": "we_not_i",
+      "label": "Says \"we\" throughout and hides their own part",
+      "kind": "bad",
+      "fix": "After every \"we\", add one sentence that starts with \"I\"."
+    },
+    {
+      "id": "hypothetical_answer",
+      "label": "Answers with what they would do instead of what they did",
+      "kind": "bad",
+      "fix": "Start with \"One time...\" and name the project and when it happened."
+    },
+    {
+      "id": "no_result_stated",
+      "label": "Ends the story without a result",
+      "kind": "bad",
+      "fix": "Finish every story with what changed and how you know."
+    },
+    {
+      "id": "too_much_context",
+      "label": "Spends most of the answer on background",
+      "kind": "bad",
+      "fix": "Give the situation in two sentences, then go straight to what you did."
+    },
+    {
+      "id": "blamed_others",
+      "label": "Blames other people or circumstances",
+      "kind": "bad",
+      "fix": "Describe what others did neutrally, then say what you could have done differently."
+    },
+    {
+      "id": "no_reflection",
+      "label": "Shows no learning from the experience",
+      "kind": "bad",
+      "fix": "Close with one thing you now do differently."
+    },
+    {
+      "id": "fake_weakness",
+      "label": "Offers a weakness that is really a boast",
+      "kind": "bad",
+      "fix": "Pick a weakness that has actually cost you something, and what you do about it."
+    },
+    {
+      "id": "reused_story",
+      "label": "Uses the same story for several questions",
+      "kind": "bad",
+      "fix": "Build a bank of eight stories and map each to a different kind of question."
+    },
+    {
+      "id": "negative_about_employer",
+      "label": "Speaks badly of a past employer or colleague",
+      "kind": "bad",
+      "fix": "State facts without judgement and move to what you learned."
+    },
+    {
+      "id": "scope_below_level",
+      "label": "Picks stories smaller than their level",
+      "kind": "bad",
+      "fix": "Choose stories where you affected more than your own task: other people, other teams or a decision."
+    },
+    {
+      "id": "no_questions_asked",
+      "label": "Has no questions for the interviewer",
+      "kind": "bad",
+      "fix": "Bring written questions and ask at least two."
+    },
+    {
+      "id": "vague_motivation",
+      "label": "Cannot say why they want this role",
+      "kind": "bad",
+      "fix": "Name one thing about the work and one about the company that you specifically want."
+    }
+  ]
+}

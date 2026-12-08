@@ -1,0 +1,574 @@
+[
+  {
+    "id": "lld_parking_lot",
+    "round": "lld",
+    "title": "Parking lot",
+    "prompt": "Design the classes for a multi-floor parking lot that issues tickets on entry and takes payment on exit.",
+    "minLevel": "fresher",
+    "checklist": [
+      {
+        "id": "pl_scope",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "fresher",
+        "text": "Clarifies vehicle types, spot sizes, number of floors and entry/exit gates"
+      },
+      {
+        "id": "pl_pricing_q",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "fresher",
+        "text": "Asks how parking is priced (hourly, flat, by vehicle type) and how payment is taken"
+      },
+      {
+        "id": "pl_entities",
+        "phase": "domain_model",
+        "topic": "entity_modeling",
+        "fromLevel": "fresher",
+        "text": "Names the core classes: lot, floor, spot, vehicle, ticket, payment"
+      },
+      {
+        "id": "pl_responsibility",
+        "phase": "domain_model",
+        "topic": "solid_principles",
+        "fromLevel": "mid",
+        "text": "Gives each class one job, e.g. the spot knows if it is free, the ticket knows entry time"
+      },
+      {
+        "id": "pl_hierarchy",
+        "phase": "class_design",
+        "topic": "relationships",
+        "fromLevel": "fresher",
+        "text": "Models vehicle and spot types without duplicating logic (enum or small hierarchy) and says which fits which"
+      },
+      {
+        "id": "pl_flow",
+        "phase": "class_design",
+        "topic": "interface_design",
+        "fromLevel": "fresher",
+        "text": "Walks entry and exit: find spot, issue ticket, compute fee, free the spot"
+      },
+      {
+        "id": "pl_assign",
+        "phase": "class_design",
+        "topic": "strategy_pattern",
+        "fromLevel": "mid",
+        "text": "Puts spot selection behind an interface (nearest, first free) so it can be swapped"
+      },
+      {
+        "id": "pl_lookup",
+        "phase": "deep_dive",
+        "topic": "data_structures",
+        "fromLevel": "mid",
+        "text": "Finds a free spot without scanning every spot (free lists or a heap per type)"
+      },
+      {
+        "id": "pl_concurrency",
+        "phase": "deep_dive",
+        "topic": "concurrency",
+        "fromLevel": "senior",
+        "text": "Stops two gates assigning the same spot (lock or atomic claim on the spot)"
+      },
+      {
+        "id": "pl_creation",
+        "phase": "deep_dive",
+        "topic": "object_creation",
+        "fromLevel": "senior",
+        "text": "Creates tickets and spots in one place (factory) and justifies or avoids making the lot a global singleton"
+      },
+      {
+        "id": "pl_errors",
+        "phase": "deep_dive",
+        "topic": "error_handling",
+        "fromLevel": "mid",
+        "text": "Handles a full lot, a lost ticket and a failed payment"
+      },
+      {
+        "id": "pl_pricing",
+        "phase": "extensibility",
+        "topic": "strategy_pattern",
+        "fromLevel": "mid",
+        "text": "Keeps fee calculation behind a pricing interface so new rate plans need no change elsewhere"
+      },
+      {
+        "id": "pl_extend",
+        "phase": "extensibility",
+        "topic": "extensibility",
+        "fromLevel": "senior",
+        "text": "Shows how EV charging spots or reservations would be added and what they would touch"
+      }
+    ]
+  },
+  {
+    "id": "lld_vending_machine",
+    "round": "lld",
+    "title": "Vending machine",
+    "prompt": "Design the classes for a vending machine that accepts money, dispenses a chosen product and returns change.",
+    "minLevel": "fresher",
+    "checklist": [
+      {
+        "id": "vm_scope",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "fresher",
+        "text": "Clarifies payment types, product slots, and what happens on cancel or sold out"
+      },
+      {
+        "id": "vm_admin",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "mid",
+        "text": "Separates customer actions from operator actions (restock, collect cash)"
+      },
+      {
+        "id": "vm_entities",
+        "phase": "domain_model",
+        "topic": "entity_modeling",
+        "fromLevel": "fresher",
+        "text": "Names the core classes: machine, inventory or slot, product, coin or payment"
+      },
+      {
+        "id": "vm_states_named",
+        "phase": "domain_model",
+        "topic": "state_modeling",
+        "fromLevel": "fresher",
+        "text": "Lists the machine states: idle, has money, dispensing, out of service"
+      },
+      {
+        "id": "vm_state_pattern",
+        "phase": "class_design",
+        "topic": "state_modeling",
+        "fromLevel": "mid",
+        "text": "Models each state as an object handling the same actions, instead of nested if/else"
+      },
+      {
+        "id": "vm_transitions",
+        "phase": "class_design",
+        "topic": "state_modeling",
+        "fromLevel": "fresher",
+        "text": "States which actions are legal in which state and what each transition does"
+      },
+      {
+        "id": "vm_inventory",
+        "phase": "class_design",
+        "topic": "interface_design",
+        "fromLevel": "mid",
+        "text": "Keeps inventory behind its own interface, separate from payment handling"
+      },
+      {
+        "id": "vm_change",
+        "phase": "deep_dive",
+        "topic": "data_structures",
+        "fromLevel": "mid",
+        "text": "Explains how change is computed and what happens when exact change is not available"
+      },
+      {
+        "id": "vm_errors",
+        "phase": "deep_dive",
+        "topic": "error_handling",
+        "fromLevel": "fresher",
+        "text": "Refunds on cancel, insufficient money or a failed dispense"
+      },
+      {
+        "id": "vm_atomic",
+        "phase": "deep_dive",
+        "topic": "concurrency",
+        "fromLevel": "senior",
+        "text": "Makes dispense and stock decrement atomic so a failure cannot take money without a product"
+      },
+      {
+        "id": "vm_payment",
+        "phase": "extensibility",
+        "topic": "strategy_pattern",
+        "fromLevel": "mid",
+        "text": "Adds card or UPI payment through a payment interface without touching the states"
+      },
+      {
+        "id": "vm_test",
+        "phase": "extensibility",
+        "topic": "testability",
+        "fromLevel": "senior",
+        "text": "Explains how the state logic is tested without hardware (injected dispenser and payment)"
+      }
+    ]
+  },
+  {
+    "id": "lld_elevator_system",
+    "round": "lld",
+    "title": "Elevator system",
+    "prompt": "Design the classes that control several elevators in one building.",
+    "minLevel": "mid",
+    "checklist": [
+      {
+        "id": "el_scope",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "fresher",
+        "text": "Clarifies number of elevators and floors, capacity, and hall calls versus car calls"
+      },
+      {
+        "id": "el_goal",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "mid",
+        "text": "Asks what to optimise: wait time, travel time or energy"
+      },
+      {
+        "id": "el_entities",
+        "phase": "domain_model",
+        "topic": "entity_modeling",
+        "fromLevel": "fresher",
+        "text": "Names the core classes: elevator car, controller or dispatcher, request, door, floor panel"
+      },
+      {
+        "id": "el_state",
+        "phase": "domain_model",
+        "topic": "state_modeling",
+        "fromLevel": "mid",
+        "text": "Models car state: current floor, direction, moving, idle, door open, maintenance"
+      },
+      {
+        "id": "el_requests",
+        "phase": "class_design",
+        "topic": "interface_design",
+        "fromLevel": "mid",
+        "text": "Distinguishes hall requests (floor and direction) from car requests (destination) in the API"
+      },
+      {
+        "id": "el_dispatch",
+        "phase": "class_design",
+        "topic": "strategy_pattern",
+        "fromLevel": "mid",
+        "text": "Puts the choice of which car answers a call behind a dispatch strategy"
+      },
+      {
+        "id": "el_separation",
+        "phase": "class_design",
+        "topic": "solid_principles",
+        "fromLevel": "mid",
+        "text": "Separates dispatching (which car) from each car serving its own stops"
+      },
+      {
+        "id": "el_algorithm",
+        "phase": "deep_dive",
+        "topic": "data_structures",
+        "fromLevel": "mid",
+        "text": "Describes how a car orders its stops (SCAN/LOOK with up and down sets) rather than first come first served"
+      },
+      {
+        "id": "el_concurrency",
+        "phase": "deep_dive",
+        "topic": "concurrency",
+        "fromLevel": "senior",
+        "text": "Handles requests arriving while cars move: thread-safe queues or a single event loop"
+      },
+      {
+        "id": "el_failure",
+        "phase": "deep_dive",
+        "topic": "error_handling",
+        "fromLevel": "senior",
+        "text": "Covers overload, a stuck door and a car going out of service, including reassigning its calls"
+      },
+      {
+        "id": "el_events",
+        "phase": "extensibility",
+        "topic": "observer_events",
+        "fromLevel": "senior",
+        "text": "Updates displays and panels through events instead of the car calling them directly"
+      },
+      {
+        "id": "el_extend",
+        "phase": "extensibility",
+        "topic": "extensibility",
+        "fromLevel": "senior",
+        "text": "Shows how express elevators or floor access rules would fit"
+      }
+    ]
+  },
+  {
+    "id": "lld_expense_splitter",
+    "round": "lld",
+    "title": "Expense-sharing app",
+    "prompt": "Design the classes for an app where friends record shared expenses and see who owes whom.",
+    "minLevel": "mid",
+    "checklist": [
+      {
+        "id": "ex_scope",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "fresher",
+        "text": "Clarifies groups, split types (equal, exact, percentage) and whether settling up is in scope"
+      },
+      {
+        "id": "ex_money",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "mid",
+        "text": "Asks about currency and rounding, and avoids floating point for money"
+      },
+      {
+        "id": "ex_entities",
+        "phase": "domain_model",
+        "topic": "entity_modeling",
+        "fromLevel": "fresher",
+        "text": "Names the core classes: user, group, expense, split, balance"
+      },
+      {
+        "id": "ex_balance_model",
+        "phase": "domain_model",
+        "topic": "data_structures",
+        "fromLevel": "mid",
+        "text": "Decides how balances are stored (pairwise map or net per user) and why"
+      },
+      {
+        "id": "ex_split",
+        "phase": "class_design",
+        "topic": "strategy_pattern",
+        "fromLevel": "mid",
+        "text": "Models split types polymorphically, each validating and computing its own shares"
+      },
+      {
+        "id": "ex_validate",
+        "phase": "class_design",
+        "topic": "error_handling",
+        "fromLevel": "mid",
+        "text": "Validates that shares add up to the total and percentages to 100"
+      },
+      {
+        "id": "ex_flow",
+        "phase": "class_design",
+        "topic": "interface_design",
+        "fromLevel": "fresher",
+        "text": "Walks adding an expense through to updated balances"
+      },
+      {
+        "id": "ex_rounding",
+        "phase": "deep_dive",
+        "topic": "error_handling",
+        "fromLevel": "mid",
+        "text": "Says who absorbs the leftover cent when an amount does not divide evenly"
+      },
+      {
+        "id": "ex_simplify",
+        "phase": "deep_dive",
+        "topic": "data_structures",
+        "fromLevel": "senior",
+        "text": "Describes simplifying debts to fewer payments (net balances, then match creditors and debtors)"
+      },
+      {
+        "id": "ex_concurrency",
+        "phase": "deep_dive",
+        "topic": "concurrency",
+        "fromLevel": "senior",
+        "text": "Keeps balances correct when two expenses are added at once"
+      },
+      {
+        "id": "ex_history",
+        "phase": "extensibility",
+        "topic": "extensibility",
+        "fromLevel": "senior",
+        "text": "Handles editing or deleting an expense (reversal entries or recompute from the expense log)"
+      },
+      {
+        "id": "ex_extend",
+        "phase": "extensibility",
+        "topic": "extensibility",
+        "fromLevel": "mid",
+        "text": "Adds a new split type such as by shares without changing existing classes"
+      }
+    ]
+  },
+  {
+    "id": "lld_movie_ticket_booking",
+    "round": "lld",
+    "title": "Movie ticket booking",
+    "prompt": "Design the classes for booking seats at cinema shows, where many people may try for the same seat.",
+    "minLevel": "mid",
+    "checklist": [
+      {
+        "id": "tb_scope",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "fresher",
+        "text": "Clarifies the flow: browse shows, pick seats, pay, confirm, cancel"
+      },
+      {
+        "id": "tb_hold_q",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "mid",
+        "text": "Asks how long seats are held during payment and what happens on timeout"
+      },
+      {
+        "id": "tb_entities",
+        "phase": "domain_model",
+        "topic": "entity_modeling",
+        "fromLevel": "fresher",
+        "text": "Names the core classes: cinema, screen, seat, movie, show, booking, payment"
+      },
+      {
+        "id": "tb_show_seat",
+        "phase": "domain_model",
+        "topic": "entity_modeling",
+        "fromLevel": "mid",
+        "text": "Separates the physical seat from its per-show status (a show-seat entity)"
+      },
+      {
+        "id": "tb_status",
+        "phase": "class_design",
+        "topic": "state_modeling",
+        "fromLevel": "mid",
+        "text": "Models seat and booking lifecycles: available, held, booked; pending, confirmed, cancelled, expired"
+      },
+      {
+        "id": "tb_service",
+        "phase": "class_design",
+        "topic": "interface_design",
+        "fromLevel": "mid",
+        "text": "Defines a booking service API: hold seats, confirm, cancel, with clear inputs and results"
+      },
+      {
+        "id": "tb_relations",
+        "phase": "class_design",
+        "topic": "relationships",
+        "fromLevel": "fresher",
+        "text": "Gets ownership right: a cinema has screens, a screen has seats, a show links movie, screen and time"
+      },
+      {
+        "id": "tb_locking",
+        "phase": "deep_dive",
+        "topic": "concurrency",
+        "fromLevel": "mid",
+        "text": "Prevents double booking: lock or atomic check-and-set per show seat, all seats or none"
+      },
+      {
+        "id": "tb_expiry",
+        "phase": "deep_dive",
+        "topic": "concurrency",
+        "fromLevel": "senior",
+        "text": "Releases held seats on timeout and handles payment arriving after expiry"
+      },
+      {
+        "id": "tb_payment_fail",
+        "phase": "deep_dive",
+        "topic": "error_handling",
+        "fromLevel": "mid",
+        "text": "Handles payment failure and retries without booking twice (idempotent confirm)"
+      },
+      {
+        "id": "tb_pricing",
+        "phase": "extensibility",
+        "topic": "strategy_pattern",
+        "fromLevel": "senior",
+        "text": "Supports seat categories and dynamic pricing through a pricing interface"
+      },
+      {
+        "id": "tb_notify",
+        "phase": "extensibility",
+        "topic": "observer_events",
+        "fromLevel": "senior",
+        "text": "Sends confirmations through events so new channels need no change to booking"
+      }
+    ]
+  },
+  {
+    "id": "lld_cache_library",
+    "round": "lld",
+    "title": "In-memory cache library",
+    "prompt": "Design an in-memory key-value cache library with a size limit and a choice of eviction policies.",
+    "minLevel": "senior",
+    "checklist": [
+      {
+        "id": "kc_scope",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "fresher",
+        "text": "Clarifies capacity (entries or bytes), key and value types, and expected get/put complexity"
+      },
+      {
+        "id": "kc_usage",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "senior",
+        "text": "Asks about concurrent use, expiry (TTL) and behaviour on a miss"
+      },
+      {
+        "id": "kc_entities",
+        "phase": "domain_model",
+        "topic": "entity_modeling",
+        "fromLevel": "fresher",
+        "text": "Names the parts: cache facade, storage, eviction policy, entry with metadata"
+      },
+      {
+        "id": "kc_split",
+        "phase": "domain_model",
+        "topic": "solid_principles",
+        "fromLevel": "mid",
+        "text": "Separates storing values from deciding what to evict"
+      },
+      {
+        "id": "kc_api",
+        "phase": "class_design",
+        "topic": "interface_design",
+        "fromLevel": "fresher",
+        "text": "Defines a small generic API: get, put, remove, and what get returns on a miss"
+      },
+      {
+        "id": "kc_policy",
+        "phase": "class_design",
+        "topic": "strategy_pattern",
+        "fromLevel": "mid",
+        "text": "Defines an eviction policy interface told about access and insert, asked for a victim"
+      },
+      {
+        "id": "kc_build",
+        "phase": "class_design",
+        "topic": "object_creation",
+        "fromLevel": "mid",
+        "text": "Builds the cache through a builder or factory so capacity, policy and expiry are set in one place"
+      },
+      {
+        "id": "kc_lru",
+        "phase": "class_design",
+        "topic": "data_structures",
+        "fromLevel": "mid",
+        "text": "Implements LRU in O(1) with a hash map plus doubly linked list"
+      },
+      {
+        "id": "kc_lfu",
+        "phase": "deep_dive",
+        "topic": "data_structures",
+        "fromLevel": "senior",
+        "text": "Describes LFU in O(1) (frequency buckets) or explains why it is harder than LRU"
+      },
+      {
+        "id": "kc_thread",
+        "phase": "deep_dive",
+        "topic": "concurrency",
+        "fromLevel": "senior",
+        "text": "Makes it thread safe and discusses one lock versus striped locks or read-write locks"
+      },
+      {
+        "id": "kc_ttl",
+        "phase": "deep_dive",
+        "topic": "error_handling",
+        "fromLevel": "senior",
+        "text": "Handles expiry: lazy on read, a background sweep, or both, and the cost of each"
+      },
+      {
+        "id": "kc_loader",
+        "phase": "extensibility",
+        "topic": "extensibility",
+        "fromLevel": "senior",
+        "text": "Adds a loader on miss and avoids many threads loading the same key at once"
+      },
+      {
+        "id": "kc_observe",
+        "phase": "extensibility",
+        "topic": "testability",
+        "fromLevel": "senior",
+        "text": "Exposes hit/miss/eviction stats and injects a clock so expiry can be tested"
+      }
+    ]
+  }
+]

@@ -1,0 +1,671 @@
+[
+  {
+    "id": "beh_early_career",
+    "round": "behavioural",
+    "title": "Projects, teamwork and mistakes",
+    "prompt": "A behavioural interview: an introduction, four stories from your own experience, then your motivation and questions.",
+    "minLevel": "fresher",
+    "checklist": [
+      {
+        "id": "ec_intro",
+        "phase": "intro",
+        "topic": "self_introduction",
+        "fromLevel": "fresher",
+        "text": "Covers where they are now, one or two things they have done, and what they want next, in about two minutes"
+      },
+      {
+        "id": "ec_intro_fit",
+        "phase": "intro",
+        "topic": "motivation_role_fit",
+        "fromLevel": "mid",
+        "text": "Points the introduction at this role instead of reciting the resume"
+      },
+      {
+        "id": "ec_project",
+        "phase": "delivery_story",
+        "topic": "specific_examples",
+        "fromLevel": "fresher",
+        "text": "Picks one real project and explains what it was for in a sentence or two"
+      },
+      {
+        "id": "ec_part",
+        "phase": "delivery_story",
+        "topic": "own_contribution",
+        "fromLevel": "fresher",
+        "text": "Says what they personally built or decided, separate from the team"
+      },
+      {
+        "id": "ec_result",
+        "phase": "delivery_story",
+        "topic": "quantified_results",
+        "fromLevel": "mid",
+        "text": "Gives the outcome with a number or a clear before and after"
+      },
+      {
+        "id": "ec_other_side",
+        "phase": "people_story",
+        "topic": "conflict_resolution",
+        "fromLevel": "fresher",
+        "text": "Explains what the teammate wanted and why it was reasonable"
+      },
+      {
+        "id": "ec_resolved",
+        "phase": "people_story",
+        "topic": "teamwork",
+        "fromLevel": "fresher",
+        "text": "Says how the disagreement was settled and that they kept working well together"
+      },
+      {
+        "id": "ec_own_mistake",
+        "phase": "setback_story",
+        "topic": "handling_mistakes",
+        "fromLevel": "fresher",
+        "text": "Names a real mistake that was their own, and what it cost"
+      },
+      {
+        "id": "ec_changed",
+        "phase": "setback_story",
+        "topic": "failure_learning",
+        "fromLevel": "fresher",
+        "text": "Says what they do differently now because of it"
+      },
+      {
+        "id": "ec_initiative",
+        "phase": "leadership_story",
+        "topic": "ownership_initiative",
+        "fromLevel": "fresher",
+        "text": "Describes spotting a problem and acting on it without being told"
+      },
+      {
+        "id": "ec_initiative_effect",
+        "phase": "leadership_story",
+        "topic": "ownership_initiative",
+        "fromLevel": "mid",
+        "text": "Shows the effect it had on others and that they told the right people first"
+      },
+      {
+        "id": "ec_why",
+        "phase": "wrap_up",
+        "topic": "motivation_role_fit",
+        "fromLevel": "fresher",
+        "text": "Gives a specific reason for wanting this role, not just any job"
+      },
+      {
+        "id": "ec_questions",
+        "phase": "wrap_up",
+        "topic": "questions_for_interviewer",
+        "fromLevel": "fresher",
+        "text": "Asks at least two real questions about the team or the work"
+      }
+    ],
+    "phasePrompts": {
+      "intro": "Tell me about yourself.",
+      "delivery_story": "Tell me about a project you are proud of. What was your part in it?",
+      "people_story": "Tell me about a time you disagreed with a teammate.",
+      "setback_story": "Tell me about a mistake you made and what happened next.",
+      "leadership_story": "Tell me about a time you did something useful that nobody asked you to do.",
+      "wrap_up": "Why do you want this role? And what questions do you have for me?"
+    }
+  },
+  {
+    "id": "beh_pressure_feedback",
+    "round": "behavioural",
+    "title": "Deadlines, feedback and learning",
+    "prompt": "A behavioural interview: an introduction, four stories from your own experience, then your motivation and questions.",
+    "minLevel": "fresher",
+    "checklist": [
+      {
+        "id": "pf_intro",
+        "phase": "intro",
+        "topic": "self_introduction",
+        "fromLevel": "fresher",
+        "text": "Gives a clear, ordered summary in about two minutes and stops"
+      },
+      {
+        "id": "pf_intro_moves",
+        "phase": "intro",
+        "topic": "career_moves",
+        "fromLevel": "mid",
+        "text": "Explains each move or gap briefly and positively"
+      },
+      {
+        "id": "pf_deadline",
+        "phase": "delivery_story",
+        "topic": "delivery_under_pressure",
+        "fromLevel": "fresher",
+        "text": "Describes a real deadline, why it was tight and what was at stake"
+      },
+      {
+        "id": "pf_plan",
+        "phase": "delivery_story",
+        "topic": "prioritisation",
+        "fromLevel": "fresher",
+        "text": "Says what they cut or reordered to make it, and why"
+      },
+      {
+        "id": "pf_told",
+        "phase": "delivery_story",
+        "topic": "stakeholder_management",
+        "fromLevel": "mid",
+        "text": "Kept the people affected informed about risk before the deadline, not after"
+      },
+      {
+        "id": "pf_feedback",
+        "phase": "people_story",
+        "topic": "receiving_feedback",
+        "fromLevel": "fresher",
+        "text": "States the feedback honestly without making it sound minor"
+      },
+      {
+        "id": "pf_acted",
+        "phase": "people_story",
+        "topic": "receiving_feedback",
+        "fromLevel": "fresher",
+        "text": "Describes a concrete change they made because of it"
+      },
+      {
+        "id": "pf_missed",
+        "phase": "setback_story",
+        "topic": "failure_learning",
+        "fromLevel": "fresher",
+        "text": "Names a real goal that was missed and their own part in why"
+      },
+      {
+        "id": "pf_no_blame",
+        "phase": "setback_story",
+        "topic": "handling_mistakes",
+        "fromLevel": "mid",
+        "text": "Avoids blaming others and says what they would do differently"
+      },
+      {
+        "id": "pf_learned",
+        "phase": "leadership_story",
+        "topic": "learning_quickly",
+        "fromLevel": "fresher",
+        "text": "Explains how they went about learning it: sources, people, practice"
+      },
+      {
+        "id": "pf_useful",
+        "phase": "leadership_story",
+        "topic": "learning_quickly",
+        "fromLevel": "mid",
+        "text": "Says how soon they were productive and what they delivered with it"
+      },
+      {
+        "id": "pf_looking",
+        "phase": "wrap_up",
+        "topic": "motivation_role_fit",
+        "fromLevel": "fresher",
+        "text": "Says what they want next in terms of work and growth, matched to this role"
+      },
+      {
+        "id": "pf_questions",
+        "phase": "wrap_up",
+        "topic": "questions_for_interviewer",
+        "fromLevel": "fresher",
+        "text": "Asks at least two real questions about the team or the work"
+      }
+    ],
+    "phasePrompts": {
+      "intro": "Walk me through your background in two minutes.",
+      "delivery_story": "Tell me about a time you had to deliver against a tight deadline.",
+      "people_story": "Tell me about feedback you received that was hard to hear.",
+      "setback_story": "Tell me about a goal you did not meet.",
+      "leadership_story": "Tell me about a time you had to learn something new quickly to get a job done.",
+      "wrap_up": "What are you looking for in your next role, and what would you like to ask me?"
+    }
+  },
+  {
+    "id": "beh_ownership",
+    "round": "behavioural",
+    "title": "Ownership, disagreement and incidents",
+    "prompt": "A behavioural interview: an introduction, four stories from your own experience, then your motivation and questions.",
+    "minLevel": "mid",
+    "checklist": [
+      {
+        "id": "ow_intro",
+        "phase": "intro",
+        "topic": "self_introduction",
+        "fromLevel": "fresher",
+        "text": "Summarises their current role and what they own in about two minutes"
+      },
+      {
+        "id": "ow_intro_resume",
+        "phase": "intro",
+        "topic": "resume_consistency",
+        "fromLevel": "mid",
+        "text": "What they say matches their resume and they can go a level deeper when asked"
+      },
+      {
+        "id": "ow_scope",
+        "phase": "delivery_story",
+        "topic": "ownership_initiative",
+        "fromLevel": "fresher",
+        "text": "Makes clear what they owned: the decision, the design, the delivery, or all of it"
+      },
+      {
+        "id": "ow_decisions",
+        "phase": "delivery_story",
+        "topic": "decision_making",
+        "fromLevel": "mid",
+        "text": "Describes a decision they made along the way and the options they weighed"
+      },
+      {
+        "id": "ow_result",
+        "phase": "delivery_story",
+        "topic": "quantified_results",
+        "fromLevel": "mid",
+        "text": "States the result with a number and what happened after launch"
+      },
+      {
+        "id": "ow_pushback",
+        "phase": "people_story",
+        "topic": "disagreeing_upward",
+        "fromLevel": "mid",
+        "text": "Explains how they made their case: evidence, a prototype or data, not just opinion"
+      },
+      {
+        "id": "ow_commit",
+        "phase": "people_story",
+        "topic": "disagreeing_upward",
+        "fromLevel": "mid",
+        "text": "Shows they committed to the final decision, whichever way it went"
+      },
+      {
+        "id": "ow_incident",
+        "phase": "setback_story",
+        "topic": "handling_mistakes",
+        "fromLevel": "fresher",
+        "text": "Says plainly what they did that caused it and how it was found"
+      },
+      {
+        "id": "ow_response",
+        "phase": "setback_story",
+        "topic": "handling_mistakes",
+        "fromLevel": "mid",
+        "text": "Describes how they fixed it and told the people affected"
+      },
+      {
+        "id": "ow_prevent",
+        "phase": "setback_story",
+        "topic": "failure_learning",
+        "fromLevel": "mid",
+        "text": "Names what was changed so it cannot happen the same way again (test, check, process)"
+      },
+      {
+        "id": "ow_clarify",
+        "phase": "leadership_story",
+        "topic": "handling_ambiguity",
+        "fromLevel": "mid",
+        "text": "Describes how they made the requirements clear: who they asked, what they wrote down or built first"
+      },
+      {
+        "id": "ow_tradeoff",
+        "phase": "leadership_story",
+        "topic": "technical_judgement",
+        "fromLevel": "senior",
+        "text": "Explains a trade-off they chose for the business and what they gave up"
+      },
+      {
+        "id": "ow_why",
+        "phase": "wrap_up",
+        "topic": "motivation_role_fit",
+        "fromLevel": "fresher",
+        "text": "Gives reasons specific to this role and company"
+      },
+      {
+        "id": "ow_questions",
+        "phase": "wrap_up",
+        "topic": "questions_for_interviewer",
+        "fromLevel": "fresher",
+        "text": "Asks questions that show they have thought about the work"
+      }
+    ],
+    "phasePrompts": {
+      "intro": "Tell me about yourself and the work you have owned most recently.",
+      "delivery_story": "Tell me about something you owned from start to finish.",
+      "people_story": "Tell me about a time you disagreed with your manager or a senior engineer.",
+      "setback_story": "Tell me about a production issue or serious bug that you caused.",
+      "leadership_story": "Tell me about a time the requirements were unclear and you had to work out what to build.",
+      "wrap_up": "Why this role and this company? What do you want to ask me?"
+    }
+  },
+  {
+    "id": "beh_cross_team",
+    "round": "behavioural",
+    "title": "Priorities, stakeholders and influence",
+    "prompt": "A behavioural interview: an introduction, four stories from your own experience, then your motivation and questions.",
+    "minLevel": "mid",
+    "checklist": [
+      {
+        "id": "ct_intro",
+        "phase": "intro",
+        "topic": "self_introduction",
+        "fromLevel": "fresher",
+        "text": "Introduces themselves briefly and says what they are aiming for"
+      },
+      {
+        "id": "ct_intro_fit",
+        "phase": "intro",
+        "topic": "motivation_role_fit",
+        "fromLevel": "mid",
+        "text": "Connects what they want next to this role"
+      },
+      {
+        "id": "ct_rule",
+        "phase": "delivery_story",
+        "topic": "prioritisation",
+        "fromLevel": "fresher",
+        "text": "States how they chose: the rule or the person who helped decide, not just working longer"
+      },
+      {
+        "id": "ct_dropped",
+        "phase": "delivery_story",
+        "topic": "prioritisation",
+        "fromLevel": "mid",
+        "text": "Says what was dropped or delayed and how they told the people waiting for it"
+      },
+      {
+        "id": "ct_outcome",
+        "phase": "delivery_story",
+        "topic": "quantified_results",
+        "fromLevel": "mid",
+        "text": "Gives the outcome and whether the choice proved right"
+      },
+      {
+        "id": "ct_their_view",
+        "phase": "people_story",
+        "topic": "stakeholder_management",
+        "fromLevel": "fresher",
+        "text": "Explains what the other side cared about and why they behaved as they did"
+      },
+      {
+        "id": "ct_moved",
+        "phase": "people_story",
+        "topic": "cross_team_work",
+        "fromLevel": "mid",
+        "text": "Describes what they did to get things moving: shared goal, smaller ask, escalation as a last step"
+      },
+      {
+        "id": "ct_relationship",
+        "phase": "people_story",
+        "topic": "conflict_resolution",
+        "fromLevel": "senior",
+        "text": "Left the relationship better and changed how the teams work together"
+      },
+      {
+        "id": "ct_failed",
+        "phase": "setback_story",
+        "topic": "failure_learning",
+        "fromLevel": "fresher",
+        "text": "Describes the failure honestly, including the warning signs that were missed"
+      },
+      {
+        "id": "ct_part",
+        "phase": "setback_story",
+        "topic": "failure_learning",
+        "fromLevel": "mid",
+        "text": "Owns their part in it and what they took from it into later work"
+      },
+      {
+        "id": "ct_persuade",
+        "phase": "leadership_story",
+        "topic": "leading_without_authority",
+        "fromLevel": "mid",
+        "text": "Explains how they built agreement: who they talked to first, what evidence they used"
+      },
+      {
+        "id": "ct_adopted",
+        "phase": "leadership_story",
+        "topic": "driving_change",
+        "fromLevel": "senior",
+        "text": "Shows the change was adopted and lasted, with a result"
+      },
+      {
+        "id": "ct_yes",
+        "phase": "wrap_up",
+        "topic": "motivation_role_fit",
+        "fromLevel": "fresher",
+        "text": "Names what matters to them in a role and how this one compares"
+      },
+      {
+        "id": "ct_questions",
+        "phase": "wrap_up",
+        "topic": "questions_for_interviewer",
+        "fromLevel": "fresher",
+        "text": "Asks questions that would actually affect their decision"
+      }
+    ],
+    "phasePrompts": {
+      "intro": "Give me a short introduction, focused on what you want to do next.",
+      "delivery_story": "Tell me about a time you had several important things to do at once and could not do them all.",
+      "people_story": "Tell me about a difficult stakeholder, or a team you depended on that was not delivering.",
+      "setback_story": "Tell me about a project that failed or was cancelled.",
+      "leadership_story": "Tell me about a time you convinced others to change approach when you had no authority over them.",
+      "wrap_up": "What would make you say yes to this role? And what are your questions for me?"
+    }
+  },
+  {
+    "id": "beh_leading",
+    "round": "behavioural",
+    "title": "Leading projects and people",
+    "prompt": "A behavioural interview: an introduction, four stories from your own experience, then your motivation and questions.",
+    "minLevel": "senior",
+    "checklist": [
+      {
+        "id": "ld_intro",
+        "phase": "intro",
+        "topic": "self_introduction",
+        "fromLevel": "fresher",
+        "text": "Tells the career as a short story with a direction, not a list of jobs"
+      },
+      {
+        "id": "ld_intro_scope",
+        "phase": "intro",
+        "topic": "resume_consistency",
+        "fromLevel": "senior",
+        "text": "States their current scope concretely: teams, systems, decisions they are accountable for"
+      },
+      {
+        "id": "ld_project",
+        "phase": "delivery_story",
+        "topic": "project_leadership",
+        "fromLevel": "fresher",
+        "text": "Describes the project, why it mattered and their role in leading it"
+      },
+      {
+        "id": "ld_how",
+        "phase": "delivery_story",
+        "topic": "project_leadership",
+        "fromLevel": "senior",
+        "text": "Explains how they planned it, split the work and handled a slip or surprise"
+      },
+      {
+        "id": "ld_impact",
+        "phase": "delivery_story",
+        "topic": "quantified_results",
+        "fromLevel": "senior",
+        "text": "Gives business or user impact with numbers, beyond \"it shipped\""
+      },
+      {
+        "id": "ld_feedback",
+        "phase": "people_story",
+        "topic": "giving_feedback",
+        "fromLevel": "fresher",
+        "text": "Describes what they said and how, with specifics the person could act on"
+      },
+      {
+        "id": "ld_followup",
+        "phase": "people_story",
+        "topic": "mentoring",
+        "fromLevel": "senior",
+        "text": "Says what support they gave afterwards and what happened to the person"
+      },
+      {
+        "id": "ld_wrong",
+        "phase": "setback_story",
+        "topic": "failure_learning",
+        "fromLevel": "fresher",
+        "text": "Names a decision that was genuinely theirs and genuinely wrong, with its cost"
+      },
+      {
+        "id": "ld_reversed",
+        "phase": "setback_story",
+        "topic": "decision_making",
+        "fromLevel": "senior",
+        "text": "Explains how they recognised it, reversed course and told the people affected"
+      },
+      {
+        "id": "ld_change",
+        "phase": "leadership_story",
+        "topic": "driving_change",
+        "fromLevel": "mid",
+        "text": "Describes the problem with the old way and what they proposed"
+      },
+      {
+        "id": "ld_resistance",
+        "phase": "leadership_story",
+        "topic": "leading_without_authority",
+        "fromLevel": "senior",
+        "text": "Explains the resistance they met and how they brought people along"
+      },
+      {
+        "id": "ld_lasting",
+        "phase": "leadership_story",
+        "topic": "driving_change",
+        "fromLevel": "staff",
+        "text": "Shows the change outlasted their own involvement and spread beyond their team"
+      },
+      {
+        "id": "ld_why",
+        "phase": "wrap_up",
+        "topic": "motivation_role_fit",
+        "fromLevel": "fresher",
+        "text": "Explains why this step fits where they are going, with specifics about the role"
+      },
+      {
+        "id": "ld_questions",
+        "phase": "wrap_up",
+        "topic": "questions_for_interviewer",
+        "fromLevel": "mid",
+        "text": "Asks about strategy, team health or how success is judged"
+      }
+    ],
+    "phasePrompts": {
+      "intro": "Tell me about your career so far and the scope you work at today.",
+      "delivery_story": "Tell me about the most significant project you have led.",
+      "people_story": "Tell me about a time you gave difficult feedback, or dealt with someone who was underperforming.",
+      "setback_story": "Tell me about a significant technical or strategic decision of yours that turned out to be wrong.",
+      "leadership_story": "Tell me about a time you changed how your team or organisation works.",
+      "wrap_up": "Why is this the right next step for you? And what do you want to know from me?"
+    }
+  },
+  {
+    "id": "beh_judgement",
+    "round": "behavioural",
+    "title": "Judgement, cross-team conflict and mentoring",
+    "prompt": "A behavioural interview: an introduction, four stories from your own experience, then your motivation and questions.",
+    "minLevel": "senior",
+    "checklist": [
+      {
+        "id": "jd_intro",
+        "phase": "intro",
+        "topic": "self_introduction",
+        "fromLevel": "fresher",
+        "text": "Gives a focused two-minute summary"
+      },
+      {
+        "id": "jd_move",
+        "phase": "intro",
+        "topic": "career_moves",
+        "fromLevel": "mid",
+        "text": "Gives a clear, positive reason for moving now without criticising their employer"
+      },
+      {
+        "id": "jd_decision",
+        "phase": "delivery_story",
+        "topic": "decision_making",
+        "fromLevel": "fresher",
+        "text": "Describes the decision, what was unknown and what was at stake"
+      },
+      {
+        "id": "jd_reasoning",
+        "phase": "delivery_story",
+        "topic": "decision_making",
+        "fromLevel": "senior",
+        "text": "Explains how they reduced the risk: what they checked, who they consulted, how reversible it was"
+      },
+      {
+        "id": "jd_outcome",
+        "phase": "delivery_story",
+        "topic": "technical_judgement",
+        "fromLevel": "senior",
+        "text": "States the outcome and whether they would decide the same way again"
+      },
+      {
+        "id": "jd_both_sides",
+        "phase": "people_story",
+        "topic": "conflict_resolution",
+        "fromLevel": "fresher",
+        "text": "Presents both teams fairly, including what each was right about"
+      },
+      {
+        "id": "jd_resolution",
+        "phase": "people_story",
+        "topic": "cross_team_work",
+        "fromLevel": "senior",
+        "text": "Describes what they did to resolve it and the agreement that came out"
+      },
+      {
+        "id": "jd_bad_news",
+        "phase": "setback_story",
+        "topic": "stakeholder_management",
+        "fromLevel": "fresher",
+        "text": "Delivered the news early and directly, with the facts"
+      },
+      {
+        "id": "jd_plan",
+        "phase": "setback_story",
+        "topic": "handling_mistakes",
+        "fromLevel": "senior",
+        "text": "Came with options and a plan, and owned their part without excuses"
+      },
+      {
+        "id": "jd_mentee",
+        "phase": "leadership_story",
+        "topic": "mentoring",
+        "fromLevel": "mid",
+        "text": "Describes what the person needed and what they specifically did to help"
+      },
+      {
+        "id": "jd_growth",
+        "phase": "leadership_story",
+        "topic": "mentoring",
+        "fromLevel": "senior",
+        "text": "Shows the result in what the person can now do on their own"
+      },
+      {
+        "id": "jd_want",
+        "phase": "wrap_up",
+        "topic": "motivation_role_fit",
+        "fromLevel": "fresher",
+        "text": "Names what is missing today and why this role provides it"
+      },
+      {
+        "id": "jd_questions",
+        "phase": "wrap_up",
+        "topic": "questions_for_interviewer",
+        "fromLevel": "mid",
+        "text": "Asks questions that test whether the role really offers that"
+      }
+    ],
+    "phasePrompts": {
+      "intro": "Give me the two-minute version of your career, and why you are considering a move now.",
+      "delivery_story": "Tell me about a decision you made with incomplete information and a lot at stake.",
+      "people_story": "Tell me about a conflict between teams that you helped resolve.",
+      "setback_story": "Tell me about a time you had to deliver bad news to leadership or a customer.",
+      "leadership_story": "Tell me about someone whose growth you are proud of having helped.",
+      "wrap_up": "What do you want from your next role that you do not have today? And what would you like to ask me?"
+    }
+  }
+]

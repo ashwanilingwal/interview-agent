@@ -1,0 +1,648 @@
+{
+  "id": "hld",
+  "label": "High-level design",
+  "rules": [
+    "The candidate may draw instead of describing: in Excalidraw (excalidraw.com or its editor extension), save the drawing to a file and give its path. Call submit_whiteboard with that path; do not ask them to paste the file."
+  ],
+  "phases": [
+    {
+      "id": "requirements",
+      "label": "Requirements",
+      "goal": "Does the candidate scope the problem before designing: core features, users, scale, constraints?",
+      "dimensions": [
+        "requirements",
+        "communication"
+      ],
+      "nudge": "Before designing, what would you want to know about who uses this and how much?",
+      "minutes": 5
+    },
+    {
+      "id": "estimation",
+      "label": "Capacity estimation",
+      "goal": "Can the candidate turn scale into rough numbers: traffic, storage, bandwidth?",
+      "dimensions": [
+        "estimation"
+      ],
+      "nudge": "Roughly how many requests per second and how much data are we talking about?",
+      "minutes": 5
+    },
+    {
+      "id": "high_level_design",
+      "label": "High-level design",
+      "goal": "Can the candidate lay out the main components, APIs, data model and request flow?",
+      "dimensions": [
+        "architecture",
+        "communication"
+      ],
+      "nudge": "Walk me through one request end to end: what does it touch, in order?",
+      "minutes": 15
+    },
+    {
+      "id": "deep_dive",
+      "label": "Deep dive",
+      "goal": "Can the candidate go deep on the hardest part: scaling bottlenecks, consistency, failure?",
+      "dimensions": [
+        "depth"
+      ],
+      "nudge": "Which part of this design breaks first as load grows, and why?",
+      "minutes": 10
+    },
+    {
+      "id": "tradeoffs",
+      "label": "Trade-offs and wrap-up",
+      "goal": "Does the candidate name what they gave up, the alternatives, and what they would do next?",
+      "dimensions": [
+        "tradeoffs"
+      ],
+      "nudge": "What did you give up with this design, and what would you have chosen otherwise?",
+      "minutes": 5
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "requirements",
+      "label": "Requirement gathering",
+      "weight": 1,
+      "bar": {
+        "fresher": 2,
+        "mid": 3,
+        "senior": 3,
+        "staff": 3
+      },
+      "workOn": "Open every practice design by listing features, users, scale and what is out of scope before drawing anything."
+    },
+    {
+      "id": "estimation",
+      "label": "Estimation",
+      "weight": 0.75,
+      "bar": {
+        "fresher": 1,
+        "mid": 2,
+        "senior": 3,
+        "staff": 3
+      },
+      "workOn": "Do one back-of-envelope estimate a day: requests per second, storage per year, and what the numbers imply."
+    },
+    {
+      "id": "architecture",
+      "label": "Architecture",
+      "weight": 1.5,
+      "bar": {
+        "fresher": 2,
+        "mid": 3,
+        "senior": 3,
+        "staff": 4
+      },
+      "workOn": "For each design, name the components, the API, the data model, and trace one read and one write end to end."
+    },
+    {
+      "id": "depth",
+      "label": "Technical depth",
+      "weight": 1.5,
+      "bar": {
+        "fresher": 1,
+        "mid": 2,
+        "senior": 3,
+        "staff": 4
+      },
+      "workOn": "Pick the hardest component of each design and explain how it scales, stays consistent and fails."
+    },
+    {
+      "id": "tradeoffs",
+      "label": "Trade-off reasoning",
+      "weight": 1.25,
+      "bar": {
+        "fresher": 1,
+        "mid": 2,
+        "senior": 3,
+        "staff": 4
+      },
+      "workOn": "For every choice, say the alternative you rejected and what your choice costs."
+    },
+    {
+      "id": "communication",
+      "label": "Communication",
+      "weight": 1,
+      "bar": {
+        "fresher": 2,
+        "mid": 3,
+        "senior": 3,
+        "staff": 3
+      },
+      "workOn": "Announce the structure first (requirements, numbers, design, deep dive), then keep each answer to one point."
+    }
+  ],
+  "topics": [
+    {
+      "id": "requirements_scoping",
+      "label": "Requirements and scoping",
+      "area": "Fundamentals",
+      "workOn": "Practise listing functional and non-functional requirements, and what is out of scope, in the first five minutes."
+    },
+    {
+      "id": "capacity_estimation",
+      "label": "Capacity estimation",
+      "area": "Fundamentals",
+      "workOn": "Drill the sums: daily users to requests per second, storage per year, a peak factor, and what each implies."
+    },
+    {
+      "id": "api_design",
+      "label": "API design",
+      "area": "Fundamentals",
+      "workOn": "Write the 3-5 core endpoints for each design with inputs, outputs, pagination and idempotency.",
+      "aliases": [
+        "rest",
+        "graphql",
+        "grpc"
+      ]
+    },
+    {
+      "id": "data_modeling",
+      "label": "Data modelling",
+      "area": "Fundamentals",
+      "workOn": "For each design write the main tables or documents, their keys, and the queries they must serve."
+    },
+    {
+      "id": "storage_choice",
+      "label": "SQL vs NoSQL and storage choice",
+      "area": "Storage",
+      "workOn": "Learn what relational, key-value, document and wide-column stores are each good and bad at, and choose from the access pattern."
+    },
+    {
+      "id": "indexing",
+      "label": "Database indexes",
+      "area": "Storage",
+      "workOn": "Learn B-tree vs LSM indexes, composite index order, and what an index costs on writes."
+    },
+    {
+      "id": "transactions_isolation",
+      "label": "Transactions and isolation levels",
+      "area": "Storage",
+      "workOn": "Learn ACID, the isolation levels and the anomaly each allows; practise spotting lost updates."
+    },
+    {
+      "id": "sharding_partitioning",
+      "label": "Sharding and partitioning",
+      "area": "Storage",
+      "workOn": "Practise choosing a partition key, then explain hot partitions, rebalancing and cross-shard queries."
+    },
+    {
+      "id": "replication_consistency",
+      "label": "Replication and consistency",
+      "area": "Storage",
+      "workOn": "Learn leader-follower vs leaderless replication, replication lag, quorums and read-your-writes."
+    },
+    {
+      "id": "consistent_hashing",
+      "label": "Consistent hashing",
+      "area": "Storage",
+      "workOn": "Be able to draw the ring, explain virtual nodes and what moves when a node joins or leaves."
+    },
+    {
+      "id": "blob_cdn",
+      "label": "Blob storage and CDN",
+      "area": "Storage",
+      "workOn": "Learn when files go to object storage, how signed URLs work, and what a CDN caches and for how long.",
+      "aliases": [
+        "s3",
+        "cdn",
+        "cloudfront",
+        "gcs"
+      ]
+    },
+    {
+      "id": "search_indexing",
+      "label": "Full-text search",
+      "area": "Storage",
+      "workOn": "Learn inverted indexes, how a search cluster is kept in sync with the main store, and relevance basics.",
+      "aliases": [
+        "elasticsearch",
+        "opensearch",
+        "solr",
+        "lucene"
+      ]
+    },
+    {
+      "id": "caching",
+      "label": "Caching",
+      "area": "Building blocks",
+      "workOn": "Learn cache-aside vs write-through, eviction policies, TTLs, invalidation and the thundering herd.",
+      "aliases": [
+        "memcached",
+        "caching"
+      ]
+    },
+    {
+      "id": "load_balancing",
+      "label": "Load balancing",
+      "area": "Building blocks",
+      "workOn": "Learn layer 4 vs layer 7, balancing algorithms, health checks and sticky sessions.",
+      "aliases": [
+        "nginx",
+        "haproxy",
+        "load balancer"
+      ]
+    },
+    {
+      "id": "messaging_queues",
+      "label": "Queues and async processing",
+      "area": "Building blocks",
+      "workOn": "Learn queues vs logs, retries with backoff, dead-letter queues and ordering.",
+      "aliases": [
+        "rabbitmq",
+        "sqs",
+        "activemq",
+        "pubsub",
+        "celery"
+      ]
+    },
+    {
+      "id": "rate_limiting",
+      "label": "Rate limiting and abuse",
+      "area": "Building blocks",
+      "workOn": "Learn token bucket, sliding window and where the limiter sits; decide what happens to rejected requests."
+    },
+    {
+      "id": "realtime_delivery",
+      "label": "Real-time delivery",
+      "area": "Building blocks",
+      "workOn": "Compare polling, long polling, server-sent events and WebSockets, and how connections are routed at scale.",
+      "aliases": [
+        "websocket",
+        "websockets",
+        "sse",
+        "socket io"
+      ]
+    },
+    {
+      "id": "fanout",
+      "label": "Fan-out strategies",
+      "area": "Building blocks",
+      "workOn": "Compare fan-out on write and on read, and the hybrid used for accounts with huge followings."
+    },
+    {
+      "id": "id_generation",
+      "label": "ID and key generation",
+      "area": "Building blocks",
+      "workOn": "Learn auto-increment limits, UUIDs, Snowflake-style IDs and pre-generated key ranges."
+    },
+    {
+      "id": "api_gateway",
+      "label": "API gateway and service-to-service calls",
+      "area": "Building blocks",
+      "workOn": "Learn what a gateway does (auth, routing, limits) and when services talk by REST, gRPC or events.",
+      "aliases": [
+        "api gateway",
+        "kong",
+        "envoy"
+      ]
+    },
+    {
+      "id": "stream_processing",
+      "label": "Stream and batch processing",
+      "area": "Building blocks",
+      "workOn": "Learn windowing, late events and when batch is enough; know one engine at a working level.",
+      "aliases": [
+        "spark",
+        "flink",
+        "hadoop",
+        "airflow",
+        "kafka streams"
+      ]
+    },
+    {
+      "id": "cap_consistency_models",
+      "label": "CAP and consistency models",
+      "area": "Distributed systems",
+      "workOn": "Be able to place a design on CAP and explain strong, eventual and causal consistency with one example each."
+    },
+    {
+      "id": "consensus_election",
+      "label": "Consensus and leader election",
+      "area": "Distributed systems",
+      "workOn": "Learn what Raft guarantees, why a majority is needed, and how a system behaves during an election.",
+      "aliases": [
+        "raft",
+        "paxos"
+      ]
+    },
+    {
+      "id": "distributed_locking",
+      "label": "Distributed locks",
+      "area": "Distributed systems",
+      "workOn": "Learn lease-based locks, fencing tokens and why a lock alone is not enough after a pause."
+    },
+    {
+      "id": "idempotency_delivery",
+      "label": "Idempotency and delivery guarantees",
+      "area": "Distributed systems",
+      "workOn": "Learn at-most, at-least and effectively-once delivery, and design idempotency keys for writes."
+    },
+    {
+      "id": "distributed_transactions",
+      "label": "Sagas and two-phase commit",
+      "area": "Distributed systems",
+      "workOn": "Learn two-phase commit and its blocking problem, then sagas with compensating actions and the outbox pattern.",
+      "aliases": [
+        "saga",
+        "sagas"
+      ]
+    },
+    {
+      "id": "microservices",
+      "label": "Service boundaries",
+      "area": "Distributed systems",
+      "workOn": "Practise splitting a system by data ownership and explain what each split costs in calls and consistency.",
+      "aliases": [
+        "microservices",
+        "microservice"
+      ]
+    },
+    {
+      "id": "reliability_failover",
+      "label": "Reliability and failover",
+      "area": "Reliability and operations",
+      "workOn": "For each design find the single points of failure and say how each fails over and what is lost."
+    },
+    {
+      "id": "backpressure_resilience",
+      "label": "Timeouts, retries and circuit breakers",
+      "area": "Reliability and operations",
+      "workOn": "Learn timeouts, retries with jitter, circuit breakers, load shedding and how retry storms start.",
+      "aliases": [
+        "hystrix",
+        "resilience4j"
+      ]
+    },
+    {
+      "id": "observability",
+      "label": "Monitoring and observability",
+      "area": "Reliability and operations",
+      "workOn": "Know the metrics, logs and traces you would add, and the three alerts you would set for each design.",
+      "aliases": [
+        "prometheus",
+        "grafana",
+        "datadog",
+        "opentelemetry",
+        "elk"
+      ]
+    },
+    {
+      "id": "security_auth",
+      "label": "Authentication and data protection",
+      "area": "Reliability and operations",
+      "workOn": "Learn sessions vs tokens, OAuth at a high level, encryption in transit and at rest, and tenant isolation.",
+      "aliases": [
+        "oauth",
+        "oauth2",
+        "jwt"
+      ]
+    },
+    {
+      "id": "multi_region",
+      "label": "Multi-region and disaster recovery",
+      "area": "Reliability and operations",
+      "workOn": "Learn active-passive vs active-active, recovery time and recovery point targets, and conflict handling."
+    },
+    {
+      "id": "deployment",
+      "label": "Deployment and containers",
+      "area": "Reliability and operations",
+      "workOn": "Know how a stateless service is rolled out, scaled automatically and rolled back.",
+      "aliases": [
+        "docker",
+        "kubernetes",
+        "k8s"
+      ]
+    },
+    {
+      "id": "redis",
+      "label": "Redis",
+      "area": "Technologies",
+      "workOn": "Learn its data types, persistence (RDB vs AOF), eviction policies, and Cluster vs Sentinel; know when it is the wrong tool.",
+      "aliases": [
+        "redis"
+      ]
+    },
+    {
+      "id": "kafka",
+      "label": "Kafka",
+      "area": "Technologies",
+      "workOn": "Learn partitions, consumer groups, offsets, ordering, retention and what delivery guarantee each setup gives.",
+      "aliases": [
+        "kafka"
+      ]
+    },
+    {
+      "id": "zookeeper",
+      "label": "ZooKeeper and coordination services",
+      "area": "Technologies",
+      "workOn": "Learn what ZooKeeper or etcd guarantee (ephemeral nodes, watches, elections) and why they are not general databases.",
+      "aliases": [
+        "zookeeper",
+        "etcd",
+        "consul"
+      ]
+    },
+    {
+      "id": "relational_db",
+      "label": "Relational databases in practice",
+      "area": "Technologies",
+      "workOn": "Know one relational database well: indexes, query plans, replication, connection limits.",
+      "aliases": [
+        "mysql",
+        "postgres",
+        "postgresql",
+        "oracle",
+        "sql server",
+        "sql",
+        "mariadb"
+      ]
+    },
+    {
+      "id": "wide_column_kv",
+      "label": "Cassandra and DynamoDB-style stores",
+      "area": "Technologies",
+      "workOn": "Learn partition and sort key design, tunable consistency, and why queries must be known up front.",
+      "aliases": [
+        "cassandra",
+        "dynamodb",
+        "hbase",
+        "scylladb",
+        "bigtable"
+      ]
+    },
+    {
+      "id": "document_db",
+      "label": "Document databases",
+      "area": "Technologies",
+      "workOn": "Learn when to embed vs reference, how indexes and sharding work, and the limits on transactions.",
+      "aliases": [
+        "mongodb",
+        "mongo",
+        "couchbase",
+        "firestore"
+      ]
+    }
+  ],
+  "habits": [
+    {
+      "id": "clarified_scope_first",
+      "label": "Clarifies the problem before starting",
+      "kind": "good"
+    },
+    {
+      "id": "asked_sharp_questions",
+      "label": "Asks focused clarifying questions",
+      "kind": "good"
+    },
+    {
+      "id": "thought_aloud",
+      "label": "Explains their thinking as they go",
+      "kind": "good"
+    },
+    {
+      "id": "managed_time",
+      "label": "Keeps to time and moves on when a part is done",
+      "kind": "good"
+    },
+    {
+      "id": "built_on_hints",
+      "label": "Takes a hint or feedback and builds on it",
+      "kind": "good"
+    },
+    {
+      "id": "checked_own_work",
+      "label": "Checks their own answer for gaps before being asked",
+      "kind": "good"
+    },
+    {
+      "id": "skipped_clarification",
+      "label": "Starts without clarifying the problem",
+      "kind": "bad",
+      "fix": "Spend the first minutes on what it must do, the limits, and what is out of scope."
+    },
+    {
+      "id": "vague_questions",
+      "label": "Asks few or unfocused clarifying questions",
+      "kind": "bad",
+      "fix": "Ask questions whose answers change the solution: scale, users, limits, what can be dropped."
+    },
+    {
+      "id": "slow_to_start",
+      "label": "Takes long to reach a first workable approach",
+      "kind": "bad",
+      "fix": "State a simple first version within two minutes, then improve it out loud."
+    },
+    {
+      "id": "went_silent",
+      "label": "Thinks in long silences",
+      "kind": "bad",
+      "fix": "Say what you are weighing, even when it is half-formed."
+    },
+    {
+      "id": "rambled",
+      "label": "Gives long answers without a clear point",
+      "kind": "bad",
+      "fix": "Lead with the decision, then give one reason and stop."
+    },
+    {
+      "id": "overran_time",
+      "label": "Spends too long on one part and runs short later",
+      "kind": "bad",
+      "fix": "Set a time limit per phase and say when you are moving on."
+    },
+    {
+      "id": "gave_up_early",
+      "label": "Stops at the first obstacle instead of trying another route",
+      "kind": "bad",
+      "fix": "Name the obstacle, propose one way around it, and ask if that direction is useful."
+    },
+    {
+      "id": "ignored_hints",
+      "label": "Does not act on hints or feedback",
+      "kind": "bad",
+      "fix": "Repeat the hint back in your own words and change the answer because of it."
+    },
+    {
+      "id": "unsure_of_basics",
+      "label": "Hesitates on fundamentals the level expects",
+      "kind": "bad",
+      "fix": "Revise the basics of the topics marked weak before practising harder questions."
+    },
+    {
+      "id": "needed_heavy_prompting",
+      "label": "Needs heavy prompting to progress",
+      "kind": "bad",
+      "fix": "After each answer, say what you would look at next without waiting to be asked."
+    },
+    {
+      "id": "quantified_decisions",
+      "label": "Backs decisions with numbers",
+      "kind": "good"
+    },
+    {
+      "id": "stated_tradeoffs_unprompted",
+      "label": "States trade-offs without being asked",
+      "kind": "good"
+    },
+    {
+      "id": "structured_walkthrough",
+      "label": "Explains in a clear structure",
+      "kind": "good"
+    },
+    {
+      "id": "considered_failures",
+      "label": "Thinks about failure cases",
+      "kind": "good"
+    },
+    {
+      "id": "jumped_to_solution",
+      "label": "Jumps to a specific technology too early",
+      "kind": "bad",
+      "fix": "Describe what the component must do first; name a product only after that."
+    },
+    {
+      "id": "no_numbers",
+      "label": "Avoids numbers and estimates",
+      "kind": "bad",
+      "fix": "Attach a rough number to every scale claim, even if it is a guess you state as one."
+    },
+    {
+      "id": "ignored_failure_modes",
+      "label": "Ignores failure cases",
+      "kind": "bad",
+      "fix": "For each component ask aloud: what happens when this is down or slow?"
+    },
+    {
+      "id": "no_tradeoffs_stated",
+      "label": "Presents choices without trade-offs",
+      "kind": "bad",
+      "fix": "End each decision with what it costs and the option you turned down."
+    },
+    {
+      "id": "buzzwords_without_reasoning",
+      "label": "Names technologies without explaining why",
+      "kind": "bad",
+      "fix": "Never name a tool without the property of it you are relying on."
+    },
+    {
+      "id": "lost_structure",
+      "label": "Loses structure while explaining",
+      "kind": "bad",
+      "fix": "Say which step you are on and finish it before starting the next."
+    },
+    {
+      "id": "single_point_of_failure",
+      "label": "Leaves single points of failure in the design",
+      "kind": "bad",
+      "fix": "Walk the diagram once at the end asking what has only one copy."
+    },
+    {
+      "id": "over_engineered",
+      "label": "Adds components the stated scale does not need",
+      "kind": "bad",
+      "fix": "Start with the simplest design that meets the numbers, then add parts only when a number forces it."
+    }
+  ]
+}

@@ -1,0 +1,633 @@
+{
+  "id": "lld",
+  "label": "Low-level design",
+  "rules": [
+    "The candidate may draw instead of describing: in Excalidraw (excalidraw.com or its editor extension), save the drawing to a file and give its path. Call submit_whiteboard with that path; do not ask them to paste the file."
+  ],
+  "phases": [
+    {
+      "id": "requirements",
+      "label": "Requirements",
+      "goal": "Does the candidate pin down actors, use cases and what is out of scope before modelling?",
+      "dimensions": [
+        "requirements",
+        "communication"
+      ],
+      "nudge": "Who uses this, and what are the two or three things they must be able to do?",
+      "minutes": 5
+    },
+    {
+      "id": "domain_model",
+      "label": "Entities",
+      "goal": "Can the candidate find the right classes and give each one clear responsibility and state?",
+      "dimensions": [
+        "modeling"
+      ],
+      "nudge": "Read your use cases again: which nouns in them deserve to be a class?",
+      "minutes": 10
+    },
+    {
+      "id": "class_design",
+      "label": "Relationships and interfaces",
+      "goal": "Can the candidate connect the classes, define interfaces and method signatures, and walk one flow?",
+      "dimensions": [
+        "abstraction",
+        "communication"
+      ],
+      "nudge": "Take the main use case: which object receives the call, and what does it call next?",
+      "minutes": 15
+    },
+    {
+      "id": "deep_dive",
+      "label": "Deep dive",
+      "goal": "Can the candidate handle the hard parts: design patterns where they fit, concurrency, invalid states, errors?",
+      "dimensions": [
+        "depth"
+      ],
+      "nudge": "What happens if two callers do this at the same moment, or the input is invalid?",
+      "minutes": 10
+    },
+    {
+      "id": "extensibility",
+      "label": "Extensibility and wrap-up",
+      "goal": "Does the design absorb a new requirement without rewrites, and can the candidate name what they traded away?",
+      "dimensions": [
+        "extensibility"
+      ],
+      "nudge": "If a new variant were added tomorrow, which classes would you have to change?",
+      "minutes": 5
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "requirements",
+      "label": "Requirement gathering",
+      "weight": 1,
+      "bar": {
+        "fresher": 2,
+        "mid": 3,
+        "senior": 3,
+        "staff": 3
+      },
+      "workOn": "Start every design by writing the actors, the 3-4 use cases and what is out of scope."
+    },
+    {
+      "id": "modeling",
+      "label": "Entity modelling",
+      "weight": 1.5,
+      "bar": {
+        "fresher": 2,
+        "mid": 3,
+        "senior": 3,
+        "staff": 4
+      },
+      "workOn": "Practise turning use cases into classes: underline the nouns, give each one job and the data it owns."
+    },
+    {
+      "id": "abstraction",
+      "label": "Interfaces and relationships",
+      "weight": 1.5,
+      "bar": {
+        "fresher": 2,
+        "mid": 3,
+        "senior": 3,
+        "staff": 4
+      },
+      "workOn": "For each design write the interfaces and method signatures, then trace the main use case through them."
+    },
+    {
+      "id": "depth",
+      "label": "Patterns, concurrency and edge cases",
+      "weight": 1.25,
+      "bar": {
+        "fresher": 1,
+        "mid": 2,
+        "senior": 3,
+        "staff": 4
+      },
+      "workOn": "After each design ask: what if two callers do this at once, what if the input is invalid, and which pattern removes an if/else."
+    },
+    {
+      "id": "extensibility",
+      "label": "Extensibility and trade-offs",
+      "weight": 1.25,
+      "bar": {
+        "fresher": 1,
+        "mid": 2,
+        "senior": 3,
+        "staff": 4
+      },
+      "workOn": "Add one new requirement to every finished design and count the classes you had to change."
+    },
+    {
+      "id": "communication",
+      "label": "Communication",
+      "weight": 1,
+      "bar": {
+        "fresher": 2,
+        "mid": 3,
+        "senior": 3,
+        "staff": 3
+      },
+      "workOn": "Describe classes top-down (what it is, what it owns, what it does) and walk one flow in order."
+    }
+  ],
+  "topics": [
+    {
+      "id": "requirements_scoping",
+      "label": "Requirements and scoping",
+      "area": "Fundamentals",
+      "workOn": "Practise listing actors, use cases and exclusions before naming any class."
+    },
+    {
+      "id": "entity_modeling",
+      "label": "Identifying entities and responsibilities",
+      "area": "Fundamentals",
+      "workOn": "Practise finding the classes in a problem statement and giving each one clear job."
+    },
+    {
+      "id": "interface_design",
+      "label": "Interfaces and method signatures",
+      "area": "Fundamentals",
+      "workOn": "Write method signatures with real parameter and return types, and say what each does on failure."
+    },
+    {
+      "id": "class_diagrams",
+      "label": "Class and sequence diagrams",
+      "area": "Fundamentals",
+      "workOn": "Practise drawing a class diagram and one sequence diagram for the main flow in under ten minutes.",
+      "aliases": [
+        "uml"
+      ]
+    },
+    {
+      "id": "data_structures",
+      "label": "Choosing data structures",
+      "area": "Fundamentals",
+      "workOn": "For each lookup or ordering need, name the structure and its cost: map, heap, tree, queue, linked list."
+    },
+    {
+      "id": "encapsulation",
+      "label": "Encapsulation",
+      "area": "Object-oriented programming",
+      "workOn": "Keep fields private and expose behaviour, not getters and setters; practise finding leaked state."
+    },
+    {
+      "id": "polymorphism",
+      "label": "Abstraction and polymorphism",
+      "area": "Object-oriented programming",
+      "workOn": "Replace type checks with a method each variant implements; practise on any if/else over a type."
+    },
+    {
+      "id": "relationships",
+      "label": "Composition, inheritance and association",
+      "area": "Object-oriented programming",
+      "workOn": "Learn is-a vs has-a, and rewrite one inheritance hierarchy using composition."
+    },
+    {
+      "id": "abstract_vs_interface",
+      "label": "Abstract classes vs interfaces",
+      "area": "Object-oriented programming",
+      "workOn": "Know when shared code justifies an abstract class and when a contract alone is enough."
+    },
+    {
+      "id": "immutability",
+      "label": "Immutability and value objects",
+      "area": "Object-oriented programming",
+      "workOn": "Make small types such as money, ids and coordinates immutable, and learn why that helps with threads."
+    },
+    {
+      "id": "solid_principles",
+      "label": "SOLID principles",
+      "area": "Design principles",
+      "workOn": "Take each principle and find one violation and its fix in code you have written."
+    },
+    {
+      "id": "coupling_cohesion",
+      "label": "Coupling and cohesion",
+      "area": "Design principles",
+      "workOn": "For each class list what it depends on and ask whether each dependency is needed."
+    },
+    {
+      "id": "dependency_injection",
+      "label": "Dependency injection",
+      "area": "Design principles",
+      "workOn": "Pass collaborators in through the constructor instead of creating them inside, and see how tests get easier.",
+      "aliases": [
+        "spring",
+        "spring boot",
+        "guice",
+        "dagger"
+      ]
+    },
+    {
+      "id": "simplicity",
+      "label": "Keeping it simple (DRY, KISS, YAGNI)",
+      "area": "Design principles",
+      "workOn": "After a design, remove every class and interface that no current requirement uses."
+    },
+    {
+      "id": "extensibility",
+      "label": "Extending without rewriting",
+      "area": "Design principles",
+      "workOn": "Practise adding a variant to a finished design and note which earlier choice made it easy or hard."
+    },
+    {
+      "id": "strategy_pattern",
+      "label": "Strategy and pluggable behaviour",
+      "area": "Design patterns",
+      "workOn": "Use it wherever a rule varies (pricing, selection, eviction); practise spotting those points."
+    },
+    {
+      "id": "state_modeling",
+      "label": "State machines and the State pattern",
+      "area": "Design patterns",
+      "workOn": "Draw the states and legal transitions first, then model each state as an object."
+    },
+    {
+      "id": "observer_events",
+      "label": "Observer and events",
+      "area": "Design patterns",
+      "workOn": "Learn publish-subscribe inside one process, and how it removes direct calls between classes."
+    },
+    {
+      "id": "object_creation",
+      "label": "Factories, builders and singletons",
+      "area": "Design patterns",
+      "workOn": "Learn when each creation pattern helps, and why a singleton makes testing hard."
+    },
+    {
+      "id": "decorator_pattern",
+      "label": "Decorator",
+      "area": "Design patterns",
+      "workOn": "Practise adding behaviour by wrapping (logging, caching, add-ons) instead of subclassing."
+    },
+    {
+      "id": "adapter_facade",
+      "label": "Adapter and facade",
+      "area": "Design patterns",
+      "workOn": "Learn to hide a third-party or messy API behind an interface you own."
+    },
+    {
+      "id": "command_pattern",
+      "label": "Command",
+      "area": "Design patterns",
+      "workOn": "Model actions as objects when you need undo, queues or audit logs."
+    },
+    {
+      "id": "chain_of_responsibility",
+      "label": "Chain of responsibility",
+      "area": "Design patterns",
+      "workOn": "Use it for pipelines such as validation, approval levels or request filters."
+    },
+    {
+      "id": "template_method",
+      "label": "Template method",
+      "area": "Design patterns",
+      "workOn": "Learn to fix the steps of an algorithm in a base class and vary one step, and compare with strategy."
+    },
+    {
+      "id": "composite_iterator",
+      "label": "Composite and iterator",
+      "area": "Design patterns",
+      "workOn": "Use composite for trees such as folders or menus, and expose traversal without leaking the structure."
+    },
+    {
+      "id": "proxy_pattern",
+      "label": "Proxy",
+      "area": "Design patterns",
+      "workOn": "Learn lazy loading, access control and caching proxies, and how they differ from decorators."
+    },
+    {
+      "id": "concurrency",
+      "label": "Thread safety",
+      "area": "Concurrency",
+      "workOn": "For each shared object, name what can be read and written at once and how you protect it.",
+      "aliases": [
+        "multithreading",
+        "multi threading",
+        "concurrency",
+        "concurrent programming"
+      ]
+    },
+    {
+      "id": "locks_synchronization",
+      "label": "Locks and synchronisation",
+      "area": "Concurrency",
+      "workOn": "Learn mutexes, read-write locks, lock granularity and why holding a lock across I/O hurts."
+    },
+    {
+      "id": "concurrent_collections",
+      "label": "Thread-safe collections and atomics",
+      "area": "Concurrency",
+      "workOn": "Learn the concurrent map, queue and atomic types of your language and when compare-and-set beats a lock."
+    },
+    {
+      "id": "thread_pools",
+      "label": "Thread pools and executors",
+      "area": "Concurrency",
+      "workOn": "Learn pool sizing, queueing, rejection policies and how to shut a pool down cleanly."
+    },
+    {
+      "id": "deadlocks_races",
+      "label": "Deadlocks and race conditions",
+      "area": "Concurrency",
+      "workOn": "Learn the four deadlock conditions, lock ordering, and practise spotting check-then-act races."
+    },
+    {
+      "id": "producer_consumer",
+      "label": "Producer-consumer and blocking queues",
+      "area": "Concurrency",
+      "workOn": "Implement a bounded blocking queue once by hand, then learn the library version."
+    },
+    {
+      "id": "java_collections",
+      "label": "Java collections",
+      "area": "Language",
+      "workOn": "Know the cost and ordering guarantees of ArrayList, LinkedList, HashMap, TreeMap, LinkedHashMap and PriorityQueue.",
+      "language": "java",
+      "aliases": [
+        "java"
+      ]
+    },
+    {
+      "id": "java_equals_hashcode",
+      "label": "Java equals, hashCode and comparison",
+      "area": "Language",
+      "workOn": "Learn the equals/hashCode contract, Comparable vs Comparator, and what breaks in a HashMap when they are wrong.",
+      "language": "java"
+    },
+    {
+      "id": "java_generics",
+      "label": "Java generics",
+      "area": "Language",
+      "workOn": "Learn bounded types and wildcards (producer extends, consumer super) well enough to write a generic interface.",
+      "language": "java"
+    },
+    {
+      "id": "java_memory",
+      "label": "JVM memory and garbage collection",
+      "area": "Language",
+      "workOn": "Learn heap vs stack, object lifetimes, common leaks and the basics of garbage collection.",
+      "language": "java",
+      "aliases": [
+        "jvm"
+      ]
+    },
+    {
+      "id": "java_concurrency_api",
+      "label": "Java concurrency utilities",
+      "area": "Language",
+      "workOn": "Learn synchronized vs ReentrantLock, volatile, ConcurrentHashMap, ExecutorService and CompletableFuture.",
+      "language": "java"
+    },
+    {
+      "id": "python_data_model",
+      "label": "Python classes and the data model",
+      "area": "Language",
+      "workOn": "Learn dataclasses, properties, __eq__/__hash__, and how special methods make a class behave like a built-in.",
+      "language": "python",
+      "aliases": [
+        "python"
+      ]
+    },
+    {
+      "id": "python_typing_protocols",
+      "label": "Python type hints, ABCs and protocols",
+      "area": "Language",
+      "workOn": "Use abstract base classes or Protocol to write interfaces, and add type hints to every signature.",
+      "language": "python"
+    },
+    {
+      "id": "python_collections",
+      "label": "Python collections",
+      "area": "Language",
+      "workOn": "Know dict, set, deque, heapq, OrderedDict and defaultdict and the cost of each operation.",
+      "language": "python"
+    },
+    {
+      "id": "python_gil_async",
+      "label": "Python GIL, threads and asyncio",
+      "area": "Language",
+      "workOn": "Learn what the GIL does and does not protect, and when to use threads, processes or asyncio.",
+      "language": "python",
+      "aliases": [
+        "asyncio"
+      ]
+    },
+    {
+      "id": "error_handling",
+      "label": "Validation and error handling",
+      "area": "Code quality",
+      "workOn": "Decide for each method what invalid input and failure look like: exception type, result type or no-op."
+    },
+    {
+      "id": "testability",
+      "label": "Testability",
+      "area": "Code quality",
+      "workOn": "For each class say how you would test it alone; inject the clock, randomness and external calls.",
+      "aliases": [
+        "junit",
+        "pytest",
+        "mockito",
+        "tdd",
+        "unit testing"
+      ]
+    },
+    {
+      "id": "naming_readability",
+      "label": "Naming and readable code",
+      "area": "Code quality",
+      "workOn": "Name classes as nouns and methods as verbs from the problem domain; rename anything called Manager or Helper."
+    },
+    {
+      "id": "persistence_mapping",
+      "label": "Mapping classes to storage",
+      "area": "Code quality",
+      "workOn": "Practise turning a class model into tables: keys, relationships, and what a repository interface hides.",
+      "aliases": [
+        "hibernate",
+        "jpa",
+        "sqlalchemy",
+        "orm"
+      ]
+    }
+  ],
+  "habits": [
+    {
+      "id": "clarified_scope_first",
+      "label": "Clarifies the problem before starting",
+      "kind": "good"
+    },
+    {
+      "id": "asked_sharp_questions",
+      "label": "Asks focused clarifying questions",
+      "kind": "good"
+    },
+    {
+      "id": "thought_aloud",
+      "label": "Explains their thinking as they go",
+      "kind": "good"
+    },
+    {
+      "id": "managed_time",
+      "label": "Keeps to time and moves on when a part is done",
+      "kind": "good"
+    },
+    {
+      "id": "built_on_hints",
+      "label": "Takes a hint or feedback and builds on it",
+      "kind": "good"
+    },
+    {
+      "id": "checked_own_work",
+      "label": "Checks their own answer for gaps before being asked",
+      "kind": "good"
+    },
+    {
+      "id": "skipped_clarification",
+      "label": "Starts without clarifying the problem",
+      "kind": "bad",
+      "fix": "Spend the first minutes on what it must do, the limits, and what is out of scope."
+    },
+    {
+      "id": "vague_questions",
+      "label": "Asks few or unfocused clarifying questions",
+      "kind": "bad",
+      "fix": "Ask questions whose answers change the solution: scale, users, limits, what can be dropped."
+    },
+    {
+      "id": "slow_to_start",
+      "label": "Takes long to reach a first workable approach",
+      "kind": "bad",
+      "fix": "State a simple first version within two minutes, then improve it out loud."
+    },
+    {
+      "id": "went_silent",
+      "label": "Thinks in long silences",
+      "kind": "bad",
+      "fix": "Say what you are weighing, even when it is half-formed."
+    },
+    {
+      "id": "rambled",
+      "label": "Gives long answers without a clear point",
+      "kind": "bad",
+      "fix": "Lead with the decision, then give one reason and stop."
+    },
+    {
+      "id": "overran_time",
+      "label": "Spends too long on one part and runs short later",
+      "kind": "bad",
+      "fix": "Set a time limit per phase and say when you are moving on."
+    },
+    {
+      "id": "gave_up_early",
+      "label": "Stops at the first obstacle instead of trying another route",
+      "kind": "bad",
+      "fix": "Name the obstacle, propose one way around it, and ask if that direction is useful."
+    },
+    {
+      "id": "ignored_hints",
+      "label": "Does not act on hints or feedback",
+      "kind": "bad",
+      "fix": "Repeat the hint back in your own words and change the answer because of it."
+    },
+    {
+      "id": "unsure_of_basics",
+      "label": "Hesitates on fundamentals the level expects",
+      "kind": "bad",
+      "fix": "Revise the basics of the topics marked weak before practising harder questions."
+    },
+    {
+      "id": "needed_heavy_prompting",
+      "label": "Needs heavy prompting to progress",
+      "kind": "bad",
+      "fix": "After each answer, say what you would look at next without waiting to be asked."
+    },
+    {
+      "id": "single_responsibility_classes",
+      "label": "Keeps each class to one responsibility",
+      "kind": "good"
+    },
+    {
+      "id": "coded_to_interfaces",
+      "label": "Depends on interfaces, not concrete classes",
+      "kind": "good"
+    },
+    {
+      "id": "justified_patterns",
+      "label": "Explains why a pattern fits before using it",
+      "kind": "good"
+    },
+    {
+      "id": "walked_through_flow",
+      "label": "Validates the design by walking a use case through it",
+      "kind": "good"
+    },
+    {
+      "id": "considered_concurrency",
+      "label": "Thinks about concurrent access unprompted",
+      "kind": "good"
+    },
+    {
+      "id": "god_class",
+      "label": "Puts most logic in one large class",
+      "kind": "bad",
+      "fix": "Split the class by reason to change; each new class should be describable in one sentence."
+    },
+    {
+      "id": "anemic_model",
+      "label": "Classes hold data but no behaviour",
+      "kind": "bad",
+      "fix": "Move each rule into the class that owns the data it reads."
+    },
+    {
+      "id": "inheritance_overuse",
+      "label": "Reaches for inheritance where composition fits",
+      "kind": "bad",
+      "fix": "Ask whether the subclass is truly a kind of the parent; if not, hold it as a field."
+    },
+    {
+      "id": "pattern_name_dropping",
+      "label": "Names patterns without saying what they solve",
+      "kind": "bad",
+      "fix": "State the problem first, then the pattern as the answer to it."
+    },
+    {
+      "id": "type_switching",
+      "label": "Uses if/else on type instead of polymorphism",
+      "kind": "bad",
+      "fix": "Give each variant its own class implementing one method."
+    },
+    {
+      "id": "ignored_concurrency",
+      "label": "Ignores concurrent access",
+      "kind": "bad",
+      "fix": "For every shared object, say out loud what happens with two callers."
+    },
+    {
+      "id": "ignored_invalid_input",
+      "label": "Ignores invalid input and error cases",
+      "kind": "bad",
+      "fix": "List the invalid inputs for each public method before moving on."
+    },
+    {
+      "id": "over_engineered",
+      "label": "Adds abstraction the requirements do not need",
+      "kind": "bad",
+      "fix": "Add an interface only when there are two real implementations or a test needs it."
+    },
+    {
+      "id": "vague_signatures",
+      "label": "Describes classes without concrete methods or types",
+      "kind": "bad",
+      "fix": "Write at least the main method signatures with parameter and return types."
+    },
+    {
+      "id": "language_gaps",
+      "label": "Unsure of their own language features",
+      "kind": "bad",
+      "fix": "Revise the Language topics in the skill map for the language you interview in."
+    }
+  ]
+}

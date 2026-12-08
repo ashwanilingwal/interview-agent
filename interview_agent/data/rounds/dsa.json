@@ -1,0 +1,624 @@
+{
+  "id": "dsa",
+  "label": "Data structures and algorithms",
+  "needsLanguage": true,
+  "rules": [
+    "Coding is paste-in: the candidate writes code in their own editor, in the language shown, and pastes it. Never write or fix the code for them.",
+    "When `phase.expects` is \"code\", pass the pasted code verbatim as `answer`. Evidence quotes may be exact lines of that code.",
+    "Nothing is executed. Judge correctness by reading and tracing the code with an example, and say so in the debrief.",
+    "If the candidate pastes a revised version, submit it again and rate the revision; do not repeat feedback on unchanged parts."
+  ],
+  "resumeRule": "If the candidate finishes early, ask one follow-up tied to a topic under `private.resume.claims` (where they used it and why), and rate it under `topics`.",
+  "phases": [
+    {
+      "id": "understand",
+      "label": "Understand the problem",
+      "goal": "Does the candidate restate the problem, ask about input limits and edge cases, and work an example before solving?",
+      "dimensions": [
+        "understanding",
+        "communication"
+      ],
+      "nudge": "What are the inputs and their limits, and what should happen for an empty or extreme input?",
+      "minutes": 5
+    },
+    {
+      "id": "approach",
+      "label": "Approach",
+      "goal": "Can the candidate get from a simple correct idea to an efficient one, and state its complexity before coding?",
+      "dimensions": [
+        "approach",
+        "communication"
+      ],
+      "nudge": "What is the simplest correct solution, and which repeated work in it could you avoid?",
+      "minutes": 10
+    },
+    {
+      "id": "implementation",
+      "label": "Code",
+      "goal": "Is the pasted code correct by reading, complete, and clean enough to follow?",
+      "dimensions": [
+        "correctness",
+        "code_quality"
+      ],
+      "nudge": "Write the main loop first using your approach; what state do you need to keep as you go?",
+      "minutes": 20,
+      "expects": "code"
+    },
+    {
+      "id": "testing",
+      "label": "Test and debug",
+      "goal": "Does the candidate trace their own code with examples and edge cases, and find and fix bugs themselves?",
+      "dimensions": [
+        "testing"
+      ],
+      "nudge": "Trace your code by hand with a small input, then with an empty one. What does each variable hold?",
+      "minutes": 5
+    },
+    {
+      "id": "analysis",
+      "label": "Complexity and follow-up",
+      "goal": "Can the candidate give time and space complexity with reasons, and adapt the solution to a changed requirement?",
+      "dimensions": [
+        "complexity"
+      ],
+      "nudge": "How many times does each element get touched, and what extra memory grows with the input?",
+      "minutes": 5
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "understanding",
+      "label": "Problem understanding",
+      "weight": 1,
+      "bar": {
+        "fresher": 2,
+        "mid": 3,
+        "senior": 3,
+        "staff": 3
+      },
+      "workOn": "Before solving any problem, restate it, write two examples, and list the input limits and edge cases."
+    },
+    {
+      "id": "approach",
+      "label": "Algorithm design",
+      "weight": 1.5,
+      "bar": {
+        "fresher": 2,
+        "mid": 3,
+        "senior": 3,
+        "staff": 4
+      },
+      "workOn": "For each practice problem say the brute force first, then name the pattern that removes its repeated work."
+    },
+    {
+      "id": "correctness",
+      "label": "Correct working code",
+      "weight": 1.5,
+      "bar": {
+        "fresher": 2,
+        "mid": 3,
+        "senior": 3,
+        "staff": 4
+      },
+      "workOn": "Solve problems in a plain editor without running them, then trace by hand before checking; note every bug you find."
+    },
+    {
+      "id": "code_quality",
+      "label": "Code quality",
+      "weight": 1,
+      "bar": {
+        "fresher": 1,
+        "mid": 2,
+        "senior": 3,
+        "staff": 3
+      },
+      "workOn": "Use names that say what a variable holds, pull repeated logic into a helper, and delete dead code before submitting."
+    },
+    {
+      "id": "testing",
+      "label": "Testing and debugging",
+      "weight": 1,
+      "bar": {
+        "fresher": 1,
+        "mid": 2,
+        "senior": 3,
+        "staff": 3
+      },
+      "workOn": "After every solution, trace one normal case and three edge cases (empty, single, extreme) out loud."
+    },
+    {
+      "id": "complexity",
+      "label": "Complexity analysis",
+      "weight": 1,
+      "bar": {
+        "fresher": 2,
+        "mid": 3,
+        "senior": 3,
+        "staff": 4
+      },
+      "workOn": "State time and space for every solution you write, with the reason, including the cost of library calls."
+    },
+    {
+      "id": "communication",
+      "label": "Communication",
+      "weight": 1,
+      "bar": {
+        "fresher": 2,
+        "mid": 3,
+        "senior": 3,
+        "staff": 3
+      },
+      "workOn": "Practise solving aloud: say what you are about to try and why before you write it."
+    }
+  ],
+  "topics": [
+    {
+      "id": "problem_clarification",
+      "label": "Clarifying the problem",
+      "area": "Problem solving",
+      "workOn": "For each problem, ask about input size, value ranges, duplicates, ordering and what to return when there is no answer."
+    },
+    {
+      "id": "examples_edge_cases",
+      "label": "Examples and edge cases",
+      "area": "Problem solving",
+      "workOn": "Write a normal example and the empty, single-element and extreme cases before coding."
+    },
+    {
+      "id": "brute_force_first",
+      "label": "Starting from brute force",
+      "area": "Problem solving",
+      "workOn": "State a correct simple solution and its cost first, then improve it."
+    },
+    {
+      "id": "pattern_recognition",
+      "label": "Recognising the pattern",
+      "area": "Problem solving",
+      "workOn": "Group solved problems by pattern (window, two pointers, BFS, DP) and note the clue that pointed to each."
+    },
+    {
+      "id": "dry_run",
+      "label": "Tracing code by hand",
+      "area": "Problem solving",
+      "workOn": "Trace each solution line by line on paper with a small input, tracking every variable."
+    },
+    {
+      "id": "debugging",
+      "label": "Finding and fixing bugs",
+      "area": "Problem solving",
+      "workOn": "When a trace fails, name the first line where state is wrong before changing anything."
+    },
+    {
+      "id": "time_complexity",
+      "label": "Time complexity",
+      "area": "Complexity",
+      "workOn": "Practise deriving the cost of loops, recursion and library calls such as sort, slicing and string concatenation."
+    },
+    {
+      "id": "space_complexity",
+      "label": "Space complexity",
+      "area": "Complexity",
+      "workOn": "Count extra memory including the recursion stack and any copies your code makes."
+    },
+    {
+      "id": "amortised_analysis",
+      "label": "Amortised cost",
+      "area": "Complexity",
+      "workOn": "Learn why dynamic array appends and two-pointer or monotonic-stack loops are linear overall."
+    },
+    {
+      "id": "arrays_strings",
+      "label": "Arrays and strings",
+      "area": "Linear structures",
+      "workOn": "Practise in-place updates, reversing, rotating and index arithmetic without off-by-one errors."
+    },
+    {
+      "id": "hashing",
+      "label": "Hash maps and sets",
+      "area": "Linear structures",
+      "workOn": "Use a map or set whenever you look something up repeatedly; practise counting and seen-before problems."
+    },
+    {
+      "id": "two_pointers",
+      "label": "Two pointers",
+      "area": "Linear structures",
+      "workOn": "Practise pair-sum on sorted data, partitioning and removing duplicates in place."
+    },
+    {
+      "id": "sliding_window",
+      "label": "Sliding window",
+      "area": "Linear structures",
+      "workOn": "Practise fixed and variable windows; be clear about when the window grows and when it shrinks."
+    },
+    {
+      "id": "prefix_sums",
+      "label": "Prefix sums",
+      "area": "Linear structures",
+      "workOn": "Practise range-sum queries and subarray-sum counting with a prefix map."
+    },
+    {
+      "id": "stack_queue",
+      "label": "Stacks and queues",
+      "area": "Linear structures",
+      "workOn": "Practise matching brackets, evaluating expressions and using a deque for both ends."
+    },
+    {
+      "id": "monotonic_stack",
+      "label": "Monotonic stack and queue",
+      "area": "Linear structures",
+      "workOn": "Practise next-greater-element and sliding-window-maximum until the invariant is natural."
+    },
+    {
+      "id": "linked_list",
+      "label": "Linked lists",
+      "area": "Linear structures",
+      "workOn": "Practise reversal, fast and slow pointers, and merging, using a dummy head to avoid special cases."
+    },
+    {
+      "id": "intervals",
+      "label": "Intervals",
+      "area": "Linear structures",
+      "workOn": "Practise sorting by start, merging overlaps, and counting rooms with a heap or sweep."
+    },
+    {
+      "id": "matrix",
+      "label": "Grids and matrices",
+      "area": "Linear structures",
+      "workOn": "Practise traversing in four directions with bounds checks, and spiral or layer traversals."
+    },
+    {
+      "id": "binary_tree",
+      "label": "Binary trees",
+      "area": "Trees and graphs",
+      "workOn": "Practise the three depth-first orders and level order, recursively and with an explicit stack or queue."
+    },
+    {
+      "id": "binary_search_tree",
+      "label": "Binary search trees",
+      "area": "Trees and graphs",
+      "workOn": "Practise validation, insertion, and using the sorted in-order property."
+    },
+    {
+      "id": "heap",
+      "label": "Heaps and priority queues",
+      "area": "Trees and graphs",
+      "workOn": "Practise top-k, merging sorted lists and the two-heap median; know the cost of push and pop."
+    },
+    {
+      "id": "trie",
+      "label": "Tries",
+      "area": "Trees and graphs",
+      "workOn": "Implement insert, search and prefix search once from scratch."
+    },
+    {
+      "id": "graph_traversal",
+      "label": "Graph traversal (BFS and DFS)",
+      "area": "Trees and graphs",
+      "workOn": "Practise building an adjacency list, visiting each node once, and counting components."
+    },
+    {
+      "id": "shortest_path",
+      "label": "Shortest paths",
+      "area": "Trees and graphs",
+      "workOn": "Practise BFS for unweighted graphs and Dijkstra with a heap for weighted ones; know when each applies."
+    },
+    {
+      "id": "topological_sort",
+      "label": "Topological sort and cycle detection",
+      "area": "Trees and graphs",
+      "workOn": "Practise ordering tasks with dependencies using in-degrees or depth-first search."
+    },
+    {
+      "id": "union_find",
+      "label": "Union-find",
+      "area": "Trees and graphs",
+      "workOn": "Implement union by rank with path compression and use it for connectivity problems."
+    },
+    {
+      "id": "sorting",
+      "label": "Sorting",
+      "area": "Algorithm techniques",
+      "workOn": "Know how merge sort and quicksort work, when a custom comparator is needed, and what stability means."
+    },
+    {
+      "id": "binary_search",
+      "label": "Binary search",
+      "area": "Algorithm techniques",
+      "workOn": "Practise the exact loop for first and last position, and binary search on the answer."
+    },
+    {
+      "id": "recursion",
+      "label": "Recursion",
+      "area": "Algorithm techniques",
+      "workOn": "For every recursive solution state the base case, the smaller problem and the depth of the stack."
+    },
+    {
+      "id": "backtracking",
+      "label": "Backtracking",
+      "area": "Algorithm techniques",
+      "workOn": "Practise subsets, permutations and combinations with choose, explore, undo."
+    },
+    {
+      "id": "dp_1d",
+      "label": "Dynamic programming (one dimension)",
+      "area": "Algorithm techniques",
+      "workOn": "Practise defining the state in words first: climbing stairs, house robber, coin change, longest increasing subsequence."
+    },
+    {
+      "id": "dp_2d",
+      "label": "Dynamic programming (two dimensions)",
+      "area": "Algorithm techniques",
+      "workOn": "Practise grid paths, edit distance, longest common subsequence and knapsack; write the recurrence before the code."
+    },
+    {
+      "id": "greedy",
+      "label": "Greedy algorithms",
+      "area": "Algorithm techniques",
+      "workOn": "For each greedy solution, say why the local choice is safe; practise interval scheduling and jump problems."
+    },
+    {
+      "id": "divide_conquer",
+      "label": "Divide and conquer",
+      "area": "Algorithm techniques",
+      "workOn": "Practise merge sort variations and quickselect, and derive their cost."
+    },
+    {
+      "id": "bit_manipulation",
+      "label": "Bit manipulation",
+      "area": "Algorithm techniques",
+      "workOn": "Learn masks, shifts, XOR tricks and counting bits."
+    },
+    {
+      "id": "math_number_theory",
+      "label": "Maths and number handling",
+      "area": "Algorithm techniques",
+      "workOn": "Practise overflow, modulo arithmetic, greatest common divisor and prime checks."
+    },
+    {
+      "id": "naming_structure",
+      "label": "Readable names and structure",
+      "area": "Coding craft",
+      "workOn": "Rename single-letter variables to what they hold, and split a long function at natural steps."
+    },
+    {
+      "id": "off_by_one",
+      "label": "Boundaries and off-by-one errors",
+      "area": "Coding craft",
+      "workOn": "Decide whether each range is inclusive or exclusive before writing the loop, and check both ends."
+    },
+    {
+      "id": "null_empty_handling",
+      "label": "Null and empty input handling",
+      "area": "Coding craft",
+      "workOn": "Start each solution by deciding what empty, null and single-element inputs return."
+    },
+    {
+      "id": "coding_speed",
+      "label": "Coding fluency and speed",
+      "area": "Coding craft",
+      "workOn": "Time yourself on easy problems until writing loops, maps and traversals needs no thought."
+    },
+    {
+      "id": "java_dsa_library",
+      "label": "Java collections for problem solving",
+      "area": "Language",
+      "workOn": "Know ArrayDeque, HashMap, TreeMap, PriorityQueue with a comparator, StringBuilder and Arrays.sort from memory.",
+      "language": "java",
+      "aliases": [
+        "java"
+      ]
+    },
+    {
+      "id": "java_pitfalls",
+      "label": "Java pitfalls",
+      "area": "Language",
+      "workOn": "Learn integer overflow, comparing Integer objects with ==, string immutability and the cost of string concatenation.",
+      "language": "java"
+    },
+    {
+      "id": "python_dsa_library",
+      "label": "Python library for problem solving",
+      "area": "Language",
+      "workOn": "Know collections (deque, Counter, defaultdict), heapq, bisect and sorted with a key from memory.",
+      "language": "python",
+      "aliases": [
+        "python"
+      ]
+    },
+    {
+      "id": "python_pitfalls",
+      "label": "Python pitfalls",
+      "area": "Language",
+      "workOn": "Learn mutable default arguments, shallow copies of nested lists, the recursion limit and the cost of slicing.",
+      "language": "python"
+    }
+  ],
+  "habits": [
+    {
+      "id": "clarified_scope_first",
+      "label": "Clarifies the problem before starting",
+      "kind": "good"
+    },
+    {
+      "id": "asked_sharp_questions",
+      "label": "Asks focused clarifying questions",
+      "kind": "good"
+    },
+    {
+      "id": "thought_aloud",
+      "label": "Explains their thinking as they go",
+      "kind": "good"
+    },
+    {
+      "id": "managed_time",
+      "label": "Keeps to time and moves on when a part is done",
+      "kind": "good"
+    },
+    {
+      "id": "built_on_hints",
+      "label": "Takes a hint or feedback and builds on it",
+      "kind": "good"
+    },
+    {
+      "id": "checked_own_work",
+      "label": "Checks their own answer for gaps before being asked",
+      "kind": "good"
+    },
+    {
+      "id": "skipped_clarification",
+      "label": "Starts without clarifying the problem",
+      "kind": "bad",
+      "fix": "Spend the first minutes on what it must do, the limits, and what is out of scope."
+    },
+    {
+      "id": "vague_questions",
+      "label": "Asks few or unfocused clarifying questions",
+      "kind": "bad",
+      "fix": "Ask questions whose answers change the solution: scale, users, limits, what can be dropped."
+    },
+    {
+      "id": "slow_to_start",
+      "label": "Takes long to reach a first workable approach",
+      "kind": "bad",
+      "fix": "State a simple first version within two minutes, then improve it out loud."
+    },
+    {
+      "id": "went_silent",
+      "label": "Thinks in long silences",
+      "kind": "bad",
+      "fix": "Say what you are weighing, even when it is half-formed."
+    },
+    {
+      "id": "rambled",
+      "label": "Gives long answers without a clear point",
+      "kind": "bad",
+      "fix": "Lead with the decision, then give one reason and stop."
+    },
+    {
+      "id": "overran_time",
+      "label": "Spends too long on one part and runs short later",
+      "kind": "bad",
+      "fix": "Set a time limit per phase and say when you are moving on."
+    },
+    {
+      "id": "gave_up_early",
+      "label": "Stops at the first obstacle instead of trying another route",
+      "kind": "bad",
+      "fix": "Name the obstacle, propose one way around it, and ask if that direction is useful."
+    },
+    {
+      "id": "ignored_hints",
+      "label": "Does not act on hints or feedback",
+      "kind": "bad",
+      "fix": "Repeat the hint back in your own words and change the answer because of it."
+    },
+    {
+      "id": "unsure_of_basics",
+      "label": "Hesitates on fundamentals the level expects",
+      "kind": "bad",
+      "fix": "Revise the basics of the topics marked weak before practising harder questions."
+    },
+    {
+      "id": "needed_heavy_prompting",
+      "label": "Needs heavy prompting to progress",
+      "kind": "bad",
+      "fix": "After each answer, say what you would look at next without waiting to be asked."
+    },
+    {
+      "id": "worked_example_first",
+      "label": "Works through an example before solving",
+      "kind": "good"
+    },
+    {
+      "id": "stated_complexity_unprompted",
+      "label": "States time and space complexity without being asked",
+      "kind": "good"
+    },
+    {
+      "id": "brute_force_then_optimised",
+      "label": "Starts with a simple solution and improves it",
+      "kind": "good"
+    },
+    {
+      "id": "traced_own_code",
+      "label": "Traces their own code before saying it is done",
+      "kind": "good"
+    },
+    {
+      "id": "handled_edge_cases",
+      "label": "Handles edge cases in the first version",
+      "kind": "good"
+    },
+    {
+      "id": "clean_first_draft",
+      "label": "Writes clear code with meaningful names",
+      "kind": "good"
+    },
+    {
+      "id": "coded_before_approach",
+      "label": "Starts coding before settling on an approach",
+      "kind": "bad",
+      "fix": "Say the approach and its complexity out loud and get a nod before writing any code."
+    },
+    {
+      "id": "missed_edge_cases",
+      "label": "Misses empty, single or extreme inputs",
+      "kind": "bad",
+      "fix": "Write the edge cases down before coding and check each one against the finished code."
+    },
+    {
+      "id": "no_dry_run",
+      "label": "Declares the code done without tracing it",
+      "kind": "bad",
+      "fix": "Trace one example line by line every time, before saying you are finished."
+    },
+    {
+      "id": "wrong_complexity",
+      "label": "Gives the wrong complexity or cannot justify it",
+      "kind": "bad",
+      "fix": "Count how often each element is touched and name the cost of every library call."
+    },
+    {
+      "id": "stuck_on_brute_force",
+      "label": "Cannot move beyond the brute-force solution",
+      "kind": "bad",
+      "fix": "Ask what work is repeated and which data structure would remember it."
+    },
+    {
+      "id": "jumped_to_optimal",
+      "label": "Jumps to a memorised solution without explaining it",
+      "kind": "bad",
+      "fix": "Explain why the approach works on an example, as if the interviewer has not seen it."
+    },
+    {
+      "id": "off_by_one_errors",
+      "label": "Makes boundary and off-by-one mistakes",
+      "kind": "bad",
+      "fix": "Decide inclusive or exclusive bounds up front and test the first and last index."
+    },
+    {
+      "id": "poor_naming",
+      "label": "Uses unclear variable names",
+      "kind": "bad",
+      "fix": "Name variables after what they hold: left, right, seen, best."
+    },
+    {
+      "id": "needed_hints_for_bugs",
+      "label": "Finds bugs only when they are pointed out",
+      "kind": "bad",
+      "fix": "When told there is a bug, trace with the failing input before guessing a fix."
+    },
+    {
+      "id": "silent_coding",
+      "label": "Codes in silence",
+      "kind": "bad",
+      "fix": "Say one sentence before each block of code about what it will do."
+    },
+    {
+      "id": "language_gaps",
+      "label": "Unsure of their own language and its library",
+      "kind": "bad",
+      "fix": "Revise the Language topics in the skill map for the language you interview in."
+    }
+  ]
+}

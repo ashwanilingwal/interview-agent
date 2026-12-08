@@ -1,0 +1,578 @@
+[
+  {
+    "id": "mc_board_game",
+    "round": "machine_coding",
+    "title": "Dice board game",
+    "prompt": "Build a turn-based board game for several players on a numbered board of 100 squares. Players roll a die and move; some squares send a player forward and some send them back. The first to reach the last square wins. Print each move.",
+    "minLevel": "fresher",
+    "checklist": [
+      {
+        "id": "bg_scope",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "fresher",
+        "text": "Clarifies board size, number of players, how jumps are set up and the exact winning rule (exact roll or overshoot)"
+      },
+      {
+        "id": "bg_io",
+        "phase": "requirements",
+        "topic": "driver_and_demo",
+        "fromLevel": "fresher",
+        "text": "Agrees how the game is started and what is printed each turn"
+      },
+      {
+        "id": "bg_classes",
+        "phase": "design",
+        "topic": "entity_modeling",
+        "fromLevel": "fresher",
+        "text": "Names classes such as game, board, player, dice and jump, each with one job"
+      },
+      {
+        "id": "bg_board",
+        "phase": "design",
+        "topic": "data_structures",
+        "fromLevel": "fresher",
+        "text": "Stores jumps in a map from start square to end square"
+      },
+      {
+        "id": "bg_loop",
+        "phase": "implementation",
+        "topic": "core_logic",
+        "fromLevel": "fresher",
+        "text": "Game loop rotates players, applies the roll and then any jump, and stops at a winner"
+      },
+      {
+        "id": "bg_dice",
+        "phase": "implementation",
+        "topic": "extensibility",
+        "fromLevel": "mid",
+        "text": "Dice is its own class or interface so rolls can be fixed for testing"
+      },
+      {
+        "id": "bg_split",
+        "phase": "implementation",
+        "topic": "layering",
+        "fromLevel": "mid",
+        "text": "Game rules are separate from printing and from setup"
+      },
+      {
+        "id": "bg_overshoot",
+        "phase": "walkthrough",
+        "topic": "edge_cases",
+        "fromLevel": "fresher",
+        "text": "Handles a roll that goes past the last square according to the agreed rule"
+      },
+      {
+        "id": "bg_validate",
+        "phase": "walkthrough",
+        "topic": "input_handling",
+        "fromLevel": "mid",
+        "text": "Rejects invalid setup: a jump from the last square, chained or looping jumps, fewer than two players"
+      },
+      {
+        "id": "bg_change",
+        "phase": "extension",
+        "topic": "extensibility",
+        "fromLevel": "fresher",
+        "text": "Adds the second die and extra turn with a small change limited to the dice and turn logic"
+      },
+      {
+        "id": "bg_change_clean",
+        "phase": "extension",
+        "topic": "design_patterns",
+        "fromLevel": "senior",
+        "text": "The turn rule is replaceable (strategy or rule object) so further rule changes need no edit to the loop"
+      }
+    ],
+    "phasePrompts": {
+      "extension": "New requirement: support two dice, where rolling a double gives the player another turn."
+    }
+  },
+  {
+    "id": "mc_library",
+    "round": "machine_coding",
+    "title": "Library lending system",
+    "prompt": "Build an in-memory library system: add books with several copies, register members, lend and return copies, and list what a member has borrowed. A member can hold a limited number of books.",
+    "minLevel": "fresher",
+    "checklist": [
+      {
+        "id": "lb_scope",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "fresher",
+        "text": "Clarifies the borrow limit, whether copies are tracked individually, and search by title or author"
+      },
+      {
+        "id": "lb_io",
+        "phase": "requirements",
+        "topic": "driver_and_demo",
+        "fromLevel": "fresher",
+        "text": "Agrees the operations to support and how they will be demonstrated"
+      },
+      {
+        "id": "lb_classes",
+        "phase": "design",
+        "topic": "entity_modeling",
+        "fromLevel": "fresher",
+        "text": "Separates a book title from its physical copies, plus member and loan"
+      },
+      {
+        "id": "lb_store",
+        "phase": "design",
+        "topic": "in_memory_storage",
+        "fromLevel": "fresher",
+        "text": "Chooses maps keyed by id for books, copies and members"
+      },
+      {
+        "id": "lb_service",
+        "phase": "design",
+        "topic": "layering",
+        "fromLevel": "mid",
+        "text": "Puts lending rules in a service class, apart from the data classes and storage"
+      },
+      {
+        "id": "lb_lend",
+        "phase": "implementation",
+        "topic": "core_logic",
+        "fromLevel": "fresher",
+        "text": "Lending checks a free copy and the member limit, then records the loan"
+      },
+      {
+        "id": "lb_return",
+        "phase": "implementation",
+        "topic": "state_management",
+        "fromLevel": "fresher",
+        "text": "Returning frees the copy and updates the member, keeping both sides consistent"
+      },
+      {
+        "id": "lb_names",
+        "phase": "implementation",
+        "topic": "naming_readability",
+        "fromLevel": "fresher",
+        "text": "Classes and methods are named from the problem and read clearly"
+      },
+      {
+        "id": "lb_errors",
+        "phase": "walkthrough",
+        "topic": "error_handling",
+        "fromLevel": "fresher",
+        "text": "Handles unknown ids, no free copy, limit reached and returning a book that was not borrowed"
+      },
+      {
+        "id": "lb_demo",
+        "phase": "walkthrough",
+        "topic": "driver_and_demo",
+        "fromLevel": "fresher",
+        "text": "Walks a lend and return through the code from the entry point"
+      },
+      {
+        "id": "lb_change",
+        "phase": "extension",
+        "topic": "data_structures",
+        "fromLevel": "mid",
+        "text": "Adds a first-come queue of reservations per book and uses it on return"
+      },
+      {
+        "id": "lb_change_local",
+        "phase": "extension",
+        "topic": "extensibility",
+        "fromLevel": "senior",
+        "text": "The change stays inside the lending service without rewriting the lend and return paths"
+      }
+    ],
+    "phasePrompts": {
+      "extension": "New requirement: let a member reserve a book that has no free copy, and give it to the earliest reserver when a copy comes back."
+    }
+  },
+  {
+    "id": "mc_kv_store",
+    "round": "machine_coding",
+    "title": "Key-value store with transactions",
+    "prompt": "Build an in-memory key-value store with get, set and delete, plus transactions: begin, commit and rollback. Changes inside a transaction are visible to it immediately and are discarded on rollback.",
+    "minLevel": "mid",
+    "checklist": [
+      {
+        "id": "kv_scope",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "fresher",
+        "text": "Clarifies value types, behaviour of get on a missing key, and commit or rollback with no open transaction"
+      },
+      {
+        "id": "kv_nested_q",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "mid",
+        "text": "Asks whether transactions nest and whether more than one client is in scope"
+      },
+      {
+        "id": "kv_classes",
+        "phase": "design",
+        "topic": "entity_modeling",
+        "fromLevel": "fresher",
+        "text": "Separates the store, the transaction and the command handling"
+      },
+      {
+        "id": "kv_approach",
+        "phase": "design",
+        "topic": "data_structures",
+        "fromLevel": "mid",
+        "text": "Chooses how uncommitted changes are held: an overlay map per transaction or an undo log"
+      },
+      {
+        "id": "kv_delete",
+        "phase": "design",
+        "topic": "edge_cases",
+        "fromLevel": "mid",
+        "text": "Represents a delete inside a transaction so it hides the committed value (tombstone)"
+      },
+      {
+        "id": "kv_basic",
+        "phase": "implementation",
+        "topic": "core_logic",
+        "fromLevel": "fresher",
+        "text": "Get, set and delete work correctly outside a transaction"
+      },
+      {
+        "id": "kv_txn",
+        "phase": "implementation",
+        "topic": "core_logic",
+        "fromLevel": "mid",
+        "text": "Reads inside a transaction see its own writes; commit applies them; rollback discards them"
+      },
+      {
+        "id": "kv_structure",
+        "phase": "implementation",
+        "topic": "modularity",
+        "fromLevel": "mid",
+        "text": "Transaction logic is not tangled into every store method"
+      },
+      {
+        "id": "kv_errors",
+        "phase": "walkthrough",
+        "topic": "error_handling",
+        "fromLevel": "fresher",
+        "text": "Handles commit and rollback without an open transaction with a clear error"
+      },
+      {
+        "id": "kv_trace",
+        "phase": "walkthrough",
+        "topic": "driver_and_demo",
+        "fromLevel": "fresher",
+        "text": "Traces set, begin, delete, get, rollback, get through the code"
+      },
+      {
+        "id": "kv_change",
+        "phase": "extension",
+        "topic": "data_structures",
+        "fromLevel": "mid",
+        "text": "Uses a stack of overlays or undo logs so inner rollback affects only the top level"
+      },
+      {
+        "id": "kv_change_commit",
+        "phase": "extension",
+        "topic": "core_logic",
+        "fromLevel": "senior",
+        "text": "Inner commit merges into the parent, not into the committed store"
+      }
+    ],
+    "phasePrompts": {
+      "extension": "New requirement: support nested transactions, where an inner rollback undoes only the inner changes."
+    }
+  },
+  {
+    "id": "mc_rate_limiter",
+    "round": "machine_coding",
+    "title": "Rate limiter library",
+    "prompt": "Build a library that decides whether a request from a given client is allowed, limiting each client to N requests per time window. It will be called from many threads.",
+    "minLevel": "mid",
+    "checklist": [
+      {
+        "id": "rl_scope",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "fresher",
+        "text": "Clarifies the limit, the window, what identifies a client, and what is returned when a request is refused"
+      },
+      {
+        "id": "rl_algo_q",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "mid",
+        "text": "Asks whether bursts at window edges matter, which decides fixed window versus sliding window or token bucket"
+      },
+      {
+        "id": "rl_interface",
+        "phase": "design",
+        "topic": "interface_design",
+        "fromLevel": "fresher",
+        "text": "Defines a small interface such as allow(clientId) returning a decision"
+      },
+      {
+        "id": "rl_algo",
+        "phase": "design",
+        "topic": "data_structures",
+        "fromLevel": "mid",
+        "text": "Chooses an algorithm and the per-client state it needs, and states its memory cost"
+      },
+      {
+        "id": "rl_clock",
+        "phase": "design",
+        "topic": "extensibility",
+        "fromLevel": "mid",
+        "text": "Injects the clock so time can be controlled in tests"
+      },
+      {
+        "id": "rl_logic",
+        "phase": "implementation",
+        "topic": "core_logic",
+        "fromLevel": "fresher",
+        "text": "The algorithm is correct: counts or tokens are updated and refilled at the right moments"
+      },
+      {
+        "id": "rl_threads",
+        "phase": "implementation",
+        "topic": "concurrency",
+        "fromLevel": "mid",
+        "text": "Per-client state is updated atomically, without one global lock around everything"
+      },
+      {
+        "id": "rl_constants",
+        "phase": "implementation",
+        "topic": "constants_config",
+        "fromLevel": "mid",
+        "text": "Limit and window are configuration, not hard-coded"
+      },
+      {
+        "id": "rl_edges",
+        "phase": "walkthrough",
+        "topic": "edge_cases",
+        "fromLevel": "mid",
+        "text": "Covers the first request of a client, the window boundary and a limit of zero"
+      },
+      {
+        "id": "rl_cleanup",
+        "phase": "walkthrough",
+        "topic": "state_management",
+        "fromLevel": "senior",
+        "text": "Removes state for idle clients so memory does not grow without bound"
+      },
+      {
+        "id": "rl_tests",
+        "phase": "walkthrough",
+        "topic": "testing",
+        "fromLevel": "senior",
+        "text": "Shows tests or assertions using the fake clock"
+      },
+      {
+        "id": "rl_change",
+        "phase": "extension",
+        "topic": "design_patterns",
+        "fromLevel": "mid",
+        "text": "Adds the second algorithm behind the same interface and selects limits by tier without editing the first"
+      }
+    ],
+    "phasePrompts": {
+      "extension": "New requirement: allow different limits per client tier, and add a second algorithm that callers can choose."
+    }
+  },
+  {
+    "id": "mc_message_queue",
+    "round": "machine_coding",
+    "title": "In-memory publish-subscribe queue",
+    "prompt": "Build an in-memory message queue with topics. Producers publish messages to a topic; several subscribers each receive every message of the topics they subscribed to, in order, at their own pace.",
+    "minLevel": "mid",
+    "checklist": [
+      {
+        "id": "mq_scope",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "fresher",
+        "text": "Clarifies ordering, whether late subscribers get old messages, and whether delivery is push or pull"
+      },
+      {
+        "id": "mq_guarantee",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "mid",
+        "text": "Asks what happens when a subscriber is slow or its handler throws"
+      },
+      {
+        "id": "mq_classes",
+        "phase": "design",
+        "topic": "entity_modeling",
+        "fromLevel": "fresher",
+        "text": "Names topic, message, subscriber and the queue or broker that connects them"
+      },
+      {
+        "id": "mq_offsets",
+        "phase": "design",
+        "topic": "data_structures",
+        "fromLevel": "mid",
+        "text": "Keeps one message log per topic and a position per subscriber, instead of copying messages per subscriber"
+      },
+      {
+        "id": "mq_interface",
+        "phase": "design",
+        "topic": "interface_design",
+        "fromLevel": "mid",
+        "text": "Defines a subscriber interface so handlers can be supplied by callers"
+      },
+      {
+        "id": "mq_publish",
+        "phase": "implementation",
+        "topic": "core_logic",
+        "fromLevel": "fresher",
+        "text": "Publish appends to the topic and every subscriber of it eventually receives the message in order"
+      },
+      {
+        "id": "mq_isolation",
+        "phase": "implementation",
+        "topic": "concurrency",
+        "fromLevel": "mid",
+        "text": "A slow or failing subscriber does not block the producer or other subscribers"
+      },
+      {
+        "id": "mq_safety",
+        "phase": "implementation",
+        "topic": "concurrency",
+        "fromLevel": "senior",
+        "text": "Shared structures are thread safe and each subscriber processes its messages one at a time, in order"
+      },
+      {
+        "id": "mq_errors",
+        "phase": "walkthrough",
+        "topic": "error_handling",
+        "fromLevel": "mid",
+        "text": "Handles publishing to an unknown topic, duplicate subscriptions and a handler that throws"
+      },
+      {
+        "id": "mq_demo",
+        "phase": "walkthrough",
+        "topic": "driver_and_demo",
+        "fromLevel": "fresher",
+        "text": "Demonstrates two subscribers on one topic receiving the same messages"
+      },
+      {
+        "id": "mq_change",
+        "phase": "extension",
+        "topic": "state_management",
+        "fromLevel": "mid",
+        "text": "Replay is a change to the subscriber position only, because messages are kept in the log"
+      },
+      {
+        "id": "mq_retry",
+        "phase": "extension",
+        "topic": "error_handling",
+        "fromLevel": "senior",
+        "text": "Retries a failed message a limited number of times without losing order or blocking others"
+      }
+    ],
+    "phasePrompts": {
+      "extension": "New requirement: let a subscriber reset its position to replay earlier messages, and retry a message when its handler fails."
+    }
+  },
+  {
+    "id": "mc_job_scheduler",
+    "round": "machine_coding",
+    "title": "Job scheduler",
+    "prompt": "Build an in-memory job scheduler: submit a job to run once at a given time or repeatedly at a fixed interval, run jobs on a pool of worker threads, and allow a job to be cancelled.",
+    "minLevel": "senior",
+    "checklist": [
+      {
+        "id": "js_scope",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "fresher",
+        "text": "Clarifies one-off versus repeating jobs, how many workers, and what a job is (a callable)"
+      },
+      {
+        "id": "js_semantics",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "senior",
+        "text": "Asks what happens when a repeating job overruns its interval or a job throws"
+      },
+      {
+        "id": "js_classes",
+        "phase": "design",
+        "topic": "entity_modeling",
+        "fromLevel": "fresher",
+        "text": "Separates the scheduler, the job with its schedule, and the workers that execute"
+      },
+      {
+        "id": "js_heap",
+        "phase": "design",
+        "topic": "data_structures",
+        "fromLevel": "mid",
+        "text": "Keeps pending jobs in a min-heap ordered by next run time"
+      },
+      {
+        "id": "js_clock",
+        "phase": "design",
+        "topic": "extensibility",
+        "fromLevel": "senior",
+        "text": "Injects the clock and separates deciding what is due from executing it"
+      },
+      {
+        "id": "js_dispatch",
+        "phase": "implementation",
+        "topic": "core_logic",
+        "fromLevel": "mid",
+        "text": "A dispatcher waits until the earliest job is due and wakes early when an earlier job is submitted"
+      },
+      {
+        "id": "js_repeat",
+        "phase": "implementation",
+        "topic": "core_logic",
+        "fromLevel": "mid",
+        "text": "Repeating jobs are rescheduled after each run with the right next time"
+      },
+      {
+        "id": "js_threads",
+        "phase": "implementation",
+        "topic": "concurrency",
+        "fromLevel": "senior",
+        "text": "The heap is protected, there is no busy waiting, and a slow job does not delay the dispatcher"
+      },
+      {
+        "id": "js_cancel",
+        "phase": "walkthrough",
+        "topic": "state_management",
+        "fromLevel": "mid",
+        "text": "Cancel works for a pending job and has a defined effect on a running or repeating one"
+      },
+      {
+        "id": "js_failure",
+        "phase": "walkthrough",
+        "topic": "error_handling",
+        "fromLevel": "mid",
+        "text": "A job that throws does not kill its worker or stop the scheduler"
+      },
+      {
+        "id": "js_shutdown",
+        "phase": "walkthrough",
+        "topic": "edge_cases",
+        "fromLevel": "senior",
+        "text": "Describes a clean shutdown: stop accepting, finish or cancel what is pending"
+      },
+      {
+        "id": "js_change",
+        "phase": "extension",
+        "topic": "data_structures",
+        "fromLevel": "mid",
+        "text": "Adds priority as a tie-breaker in the heap ordering"
+      },
+      {
+        "id": "js_retry",
+        "phase": "extension",
+        "topic": "design_patterns",
+        "fromLevel": "senior",
+        "text": "Retry policy is a pluggable object (attempts, delay) applied when a job fails"
+      }
+    ],
+    "phasePrompts": {
+      "extension": "New requirement: add job priorities for jobs due at the same time, and a retry policy for jobs that fail."
+    }
+  }
+]

@@ -1,0 +1,567 @@
+[
+  {
+    "id": "hld_url_shortener",
+    "round": "hld",
+    "title": "URL shortener",
+    "prompt": "Design a service that turns long URLs into short links and redirects visitors to the original.",
+    "minLevel": "fresher",
+    "checklist": [
+      {
+        "id": "us_core",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "fresher",
+        "text": "Names the core flows (create short link, redirect) and asks about custom aliases or expiry"
+      },
+      {
+        "id": "us_scale",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "fresher",
+        "text": "Asks about scale and notes the system is read-heavy"
+      },
+      {
+        "id": "us_storage_est",
+        "phase": "estimation",
+        "topic": "capacity_estimation",
+        "fromLevel": "mid",
+        "text": "Estimates links created per day and total storage over years"
+      },
+      {
+        "id": "us_qps",
+        "phase": "estimation",
+        "topic": "capacity_estimation",
+        "fromLevel": "mid",
+        "text": "Estimates redirect requests per second including a peak factor"
+      },
+      {
+        "id": "us_api",
+        "phase": "high_level_design",
+        "topic": "api_design",
+        "fromLevel": "fresher",
+        "text": "Defines create and redirect endpoints and picks 301 or 302 with a reason"
+      },
+      {
+        "id": "us_keygen",
+        "phase": "high_level_design",
+        "topic": "id_generation",
+        "fromLevel": "fresher",
+        "text": "Explains how short keys are generated (base62 of an ID, or hash with collision handling)"
+      },
+      {
+        "id": "us_store",
+        "phase": "high_level_design",
+        "topic": "storage_choice",
+        "fromLevel": "mid",
+        "text": "Chooses a store suited to key lookups and justifies it"
+      },
+      {
+        "id": "us_cache",
+        "phase": "high_level_design",
+        "topic": "caching",
+        "fromLevel": "mid",
+        "text": "Puts a cache in front of the store for hot links and names an eviction policy"
+      },
+      {
+        "id": "us_key_scale",
+        "phase": "deep_dive",
+        "topic": "id_generation",
+        "fromLevel": "senior",
+        "text": "Avoids a single counter bottleneck (ID ranges or a key pre-generation service)"
+      },
+      {
+        "id": "us_shard",
+        "phase": "deep_dive",
+        "topic": "sharding_partitioning",
+        "fromLevel": "senior",
+        "text": "Partitions data by key hash and discusses rebalancing"
+      },
+      {
+        "id": "us_ha",
+        "phase": "deep_dive",
+        "topic": "reliability_failover",
+        "fromLevel": "senior",
+        "text": "Covers replication and failover on the redirect path"
+      },
+      {
+        "id": "us_consistency",
+        "phase": "tradeoffs",
+        "topic": "replication_consistency",
+        "fromLevel": "mid",
+        "text": "Accepts eventual consistency for replicas or analytics and says why that is safe"
+      },
+      {
+        "id": "us_abuse",
+        "phase": "tradeoffs",
+        "topic": "rate_limiting",
+        "fromLevel": "senior",
+        "text": "Mentions abuse: rate limiting creation and blocking malicious links"
+      }
+    ]
+  },
+  {
+    "id": "hld_notification_system",
+    "round": "hld",
+    "title": "Notification system",
+    "prompt": "Design a system that sends notifications to users over push, SMS and email on behalf of many internal services.",
+    "minLevel": "fresher",
+    "checklist": [
+      {
+        "id": "ns_channels",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "fresher",
+        "text": "Clarifies channels, who triggers notifications, and whether delivery is real-time or can be delayed"
+      },
+      {
+        "id": "ns_scale",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "fresher",
+        "text": "Asks about volume and delivery guarantees (at-least-once vs exactly-once)"
+      },
+      {
+        "id": "ns_volume",
+        "phase": "estimation",
+        "topic": "capacity_estimation",
+        "fromLevel": "mid",
+        "text": "Estimates notifications per day and peak rate per channel"
+      },
+      {
+        "id": "ns_api",
+        "phase": "high_level_design",
+        "topic": "api_design",
+        "fromLevel": "fresher",
+        "text": "Defines a send API with recipient, channel, template and an idempotency key"
+      },
+      {
+        "id": "ns_queue",
+        "phase": "high_level_design",
+        "topic": "messaging_queues",
+        "fromLevel": "fresher",
+        "text": "Decouples intake from delivery with a queue and per-channel workers"
+      },
+      {
+        "id": "ns_prefs",
+        "phase": "high_level_design",
+        "topic": "data_modeling",
+        "fromLevel": "mid",
+        "text": "Stores user preferences, device tokens and opt-outs, and checks them before sending"
+      },
+      {
+        "id": "ns_providers",
+        "phase": "high_level_design",
+        "topic": "reliability_failover",
+        "fromLevel": "mid",
+        "text": "Wraps third-party providers and can fail over between them"
+      },
+      {
+        "id": "ns_retry",
+        "phase": "deep_dive",
+        "topic": "messaging_queues",
+        "fromLevel": "mid",
+        "text": "Retries with backoff and uses a dead-letter queue for poison messages"
+      },
+      {
+        "id": "ns_dedupe",
+        "phase": "deep_dive",
+        "topic": "replication_consistency",
+        "fromLevel": "senior",
+        "text": "Prevents duplicate sends under retries (idempotency or dedupe store)"
+      },
+      {
+        "id": "ns_ratelimit",
+        "phase": "deep_dive",
+        "topic": "rate_limiting",
+        "fromLevel": "senior",
+        "text": "Rate limits per user and per provider; separates urgent from bulk traffic"
+      },
+      {
+        "id": "ns_tracking",
+        "phase": "tradeoffs",
+        "topic": "data_modeling",
+        "fromLevel": "senior",
+        "text": "Tracks delivery status and discusses the cost of doing so"
+      },
+      {
+        "id": "ns_tradeoff",
+        "phase": "tradeoffs",
+        "topic": "replication_consistency",
+        "fromLevel": "mid",
+        "text": "States the trade-off between delivery guarantees and duplicates or latency"
+      }
+    ]
+  },
+  {
+    "id": "hld_rate_limiter",
+    "round": "hld",
+    "title": "Distributed rate limiter",
+    "prompt": "Design a rate limiter that protects a public API served by many servers across regions.",
+    "minLevel": "mid",
+    "checklist": [
+      {
+        "id": "rl_rules",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "fresher",
+        "text": "Clarifies what is limited (user, IP, API key), the limits, and what happens when exceeded"
+      },
+      {
+        "id": "rl_placement",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "mid",
+        "text": "Asks where it runs (gateway, middleware, client) and the latency budget"
+      },
+      {
+        "id": "rl_est",
+        "phase": "estimation",
+        "topic": "capacity_estimation",
+        "fromLevel": "mid",
+        "text": "Estimates request rate and memory needed per tracked key"
+      },
+      {
+        "id": "rl_algo",
+        "phase": "high_level_design",
+        "topic": "rate_limiting",
+        "fromLevel": "fresher",
+        "text": "Describes at least one algorithm (token bucket, sliding window) and how it works"
+      },
+      {
+        "id": "rl_algo_compare",
+        "phase": "high_level_design",
+        "topic": "rate_limiting",
+        "fromLevel": "mid",
+        "text": "Compares algorithms on burst handling, accuracy and memory"
+      },
+      {
+        "id": "rl_store",
+        "phase": "high_level_design",
+        "topic": "caching",
+        "fromLevel": "mid",
+        "text": "Keeps counters in a shared in-memory store with expiry"
+      },
+      {
+        "id": "rl_response",
+        "phase": "high_level_design",
+        "topic": "api_design",
+        "fromLevel": "mid",
+        "text": "Returns 429 with retry and limit headers"
+      },
+      {
+        "id": "rl_race",
+        "phase": "deep_dive",
+        "topic": "replication_consistency",
+        "fromLevel": "senior",
+        "text": "Handles the read-then-write race (atomic increments or scripts)"
+      },
+      {
+        "id": "rl_multi_region",
+        "phase": "deep_dive",
+        "topic": "sharding_partitioning",
+        "fromLevel": "senior",
+        "text": "Discusses limits across regions: local counters with sync vs a global store"
+      },
+      {
+        "id": "rl_failure",
+        "phase": "deep_dive",
+        "topic": "reliability_failover",
+        "fromLevel": "senior",
+        "text": "Decides fail-open or fail-closed when the counter store is down, with a reason"
+      },
+      {
+        "id": "rl_tradeoff",
+        "phase": "tradeoffs",
+        "topic": "replication_consistency",
+        "fromLevel": "mid",
+        "text": "States the accuracy vs latency trade-off of the chosen design"
+      },
+      {
+        "id": "rl_config",
+        "phase": "tradeoffs",
+        "topic": "data_modeling",
+        "fromLevel": "senior",
+        "text": "Covers how rules are stored and changed without a deploy"
+      }
+    ]
+  },
+  {
+    "id": "hld_news_feed",
+    "round": "hld",
+    "title": "Social news feed",
+    "prompt": "Design the home feed of a social app: users follow others and see their recent posts.",
+    "minLevel": "mid",
+    "checklist": [
+      {
+        "id": "nf_scope",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "fresher",
+        "text": "Clarifies post types, feed ordering (time vs ranked) and freshness expectations"
+      },
+      {
+        "id": "nf_scale",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "mid",
+        "text": "Asks about user counts, follower distribution and celebrity accounts"
+      },
+      {
+        "id": "nf_est",
+        "phase": "estimation",
+        "topic": "capacity_estimation",
+        "fromLevel": "mid",
+        "text": "Estimates posts per day, feed reads per second and the read/write ratio"
+      },
+      {
+        "id": "nf_api",
+        "phase": "high_level_design",
+        "topic": "api_design",
+        "fromLevel": "fresher",
+        "text": "Defines post and get-feed APIs with pagination"
+      },
+      {
+        "id": "nf_model",
+        "phase": "high_level_design",
+        "topic": "data_modeling",
+        "fromLevel": "mid",
+        "text": "Models users, follows and posts, and where each is stored"
+      },
+      {
+        "id": "nf_fanout",
+        "phase": "high_level_design",
+        "topic": "fanout",
+        "fromLevel": "mid",
+        "text": "Explains fan-out on write vs fan-out on read"
+      },
+      {
+        "id": "nf_cache",
+        "phase": "high_level_design",
+        "topic": "caching",
+        "fromLevel": "mid",
+        "text": "Keeps precomputed feeds in a cache, bounded in length"
+      },
+      {
+        "id": "nf_hybrid",
+        "phase": "deep_dive",
+        "topic": "fanout",
+        "fromLevel": "senior",
+        "text": "Uses a hybrid for celebrity accounts: pull at read time and merge"
+      },
+      {
+        "id": "nf_queue",
+        "phase": "deep_dive",
+        "topic": "messaging_queues",
+        "fromLevel": "senior",
+        "text": "Fans out asynchronously through a queue with workers"
+      },
+      {
+        "id": "nf_media",
+        "phase": "deep_dive",
+        "topic": "blob_cdn",
+        "fromLevel": "mid",
+        "text": "Stores media in blob storage served through a CDN"
+      },
+      {
+        "id": "nf_shard",
+        "phase": "deep_dive",
+        "topic": "sharding_partitioning",
+        "fromLevel": "senior",
+        "text": "Partitions posts and feed data and names the partition key"
+      },
+      {
+        "id": "nf_tradeoff",
+        "phase": "tradeoffs",
+        "topic": "replication_consistency",
+        "fromLevel": "mid",
+        "text": "States the freshness vs cost trade-off and accepts eventual consistency in the feed"
+      }
+    ]
+  },
+  {
+    "id": "hld_chat_system",
+    "round": "hld",
+    "title": "Chat system",
+    "prompt": "Design a messaging app with one-to-one and group chats, online status, and message history.",
+    "minLevel": "mid",
+    "checklist": [
+      {
+        "id": "cs_scope",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "fresher",
+        "text": "Clarifies one-to-one vs group, group size limits, media, and delivery or read receipts"
+      },
+      {
+        "id": "cs_scale",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "mid",
+        "text": "Asks about concurrent users and message ordering guarantees"
+      },
+      {
+        "id": "cs_est",
+        "phase": "estimation",
+        "topic": "capacity_estimation",
+        "fromLevel": "mid",
+        "text": "Estimates messages per day, concurrent connections and storage growth"
+      },
+      {
+        "id": "cs_conn",
+        "phase": "high_level_design",
+        "topic": "realtime_delivery",
+        "fromLevel": "fresher",
+        "text": "Chooses a persistent connection (WebSocket) over polling and says why"
+      },
+      {
+        "id": "cs_flow",
+        "phase": "high_level_design",
+        "topic": "realtime_delivery",
+        "fromLevel": "mid",
+        "text": "Describes the send flow: sender to chat server to recipient, including offline recipients"
+      },
+      {
+        "id": "cs_store",
+        "phase": "high_level_design",
+        "topic": "storage_choice",
+        "fromLevel": "mid",
+        "text": "Chooses a write-heavy friendly message store and a sensible key"
+      },
+      {
+        "id": "cs_routing",
+        "phase": "deep_dive",
+        "topic": "load_balancing",
+        "fromLevel": "senior",
+        "text": "Explains how a message finds the server holding the recipient connection"
+      },
+      {
+        "id": "cs_order",
+        "phase": "deep_dive",
+        "topic": "replication_consistency",
+        "fromLevel": "senior",
+        "text": "Guarantees per-conversation ordering (sequence numbers or ordered partitions)"
+      },
+      {
+        "id": "cs_offline",
+        "phase": "deep_dive",
+        "topic": "messaging_queues",
+        "fromLevel": "mid",
+        "text": "Stores messages for offline users and uses push notifications"
+      },
+      {
+        "id": "cs_presence",
+        "phase": "deep_dive",
+        "topic": "realtime_delivery",
+        "fromLevel": "senior",
+        "text": "Designs presence with heartbeats and limits fan-out of status changes"
+      },
+      {
+        "id": "cs_group",
+        "phase": "tradeoffs",
+        "topic": "fanout",
+        "fromLevel": "senior",
+        "text": "Discusses fan-out cost for large groups and where to cap it"
+      },
+      {
+        "id": "cs_tradeoff",
+        "phase": "tradeoffs",
+        "topic": "replication_consistency",
+        "fromLevel": "mid",
+        "text": "States the trade-off between delivery guarantees, ordering and latency"
+      }
+    ]
+  },
+  {
+    "id": "hld_file_sync",
+    "round": "hld",
+    "title": "File storage and sync",
+    "prompt": "Design a service where users store files in the cloud and keep them in sync across their devices.",
+    "minLevel": "senior",
+    "checklist": [
+      {
+        "id": "fs_scope",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "fresher",
+        "text": "Clarifies file size limits, sharing, versioning and offline edits"
+      },
+      {
+        "id": "fs_scale",
+        "phase": "requirements",
+        "topic": "requirements_scoping",
+        "fromLevel": "mid",
+        "text": "Asks about users, storage per user, and upload vs download ratio"
+      },
+      {
+        "id": "fs_est",
+        "phase": "estimation",
+        "topic": "capacity_estimation",
+        "fromLevel": "mid",
+        "text": "Estimates total storage, daily upload volume and bandwidth"
+      },
+      {
+        "id": "fs_split",
+        "phase": "high_level_design",
+        "topic": "data_modeling",
+        "fromLevel": "mid",
+        "text": "Separates file metadata from file contents"
+      },
+      {
+        "id": "fs_blob",
+        "phase": "high_level_design",
+        "topic": "blob_cdn",
+        "fromLevel": "fresher",
+        "text": "Stores contents in blob storage, with direct or pre-signed uploads"
+      },
+      {
+        "id": "fs_chunk",
+        "phase": "high_level_design",
+        "topic": "blob_cdn",
+        "fromLevel": "mid",
+        "text": "Splits files into chunks so uploads can resume and only changes are sent"
+      },
+      {
+        "id": "fs_notify",
+        "phase": "high_level_design",
+        "topic": "realtime_delivery",
+        "fromLevel": "senior",
+        "text": "Notifies other devices of changes (long polling or push channel)"
+      },
+      {
+        "id": "fs_dedupe",
+        "phase": "deep_dive",
+        "topic": "data_modeling",
+        "fromLevel": "senior",
+        "text": "Deduplicates chunks by content hash"
+      },
+      {
+        "id": "fs_conflict",
+        "phase": "deep_dive",
+        "topic": "replication_consistency",
+        "fromLevel": "senior",
+        "text": "Handles conflicting edits from two devices (versions, conflict copies)"
+      },
+      {
+        "id": "fs_meta_consistency",
+        "phase": "deep_dive",
+        "topic": "replication_consistency",
+        "fromLevel": "senior",
+        "text": "Requires strong consistency for metadata and explains why"
+      },
+      {
+        "id": "fs_durability",
+        "phase": "deep_dive",
+        "topic": "reliability_failover",
+        "fromLevel": "senior",
+        "text": "Covers durability: replication or erasure coding across zones"
+      },
+      {
+        "id": "fs_tradeoff",
+        "phase": "tradeoffs",
+        "topic": "storage_choice",
+        "fromLevel": "mid",
+        "text": "States the cost vs durability vs latency trade-offs, such as cold storage tiers"
+      }
+    ]
+  }
+]

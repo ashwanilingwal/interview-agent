@@ -1,0 +1,523 @@
+{
+  "id": "machine_coding",
+  "label": "Machine coding",
+  "needsLanguage": true,
+  "rules": [
+    "Coding is paste-in: the candidate writes code in their own editor, in the language shown, and pastes it. Never write or fix the code for them.",
+    "When `phase.expects` is \"code\", pass the pasted code verbatim as `answer`. Evidence quotes may be exact lines of that code.",
+    "Nothing is executed. Judge correctness by reading and tracing the code with an example, and say so in the debrief.",
+    "If the candidate pastes a revised version, submit it again and rate the revision; do not repeat feedback on unchanged parts.",
+    "The candidate may paste the code in parts (for example one file at a time). Submit each part as its own answer."
+  ],
+  "resumeRule": "In the walkthrough, ask how one choice in this code compares with what they did in a project under `private.resume`, and rate it under `topics`.",
+  "phases": [
+    {
+      "id": "requirements",
+      "label": "Requirements",
+      "goal": "Does the candidate fix the scope: must-have features, input and output format, and what is left out?",
+      "dimensions": [
+        "requirements",
+        "communication"
+      ],
+      "nudge": "Which features must work by the end, and how will someone drive the program: method calls, commands, a main method?",
+      "minutes": 5
+    },
+    {
+      "id": "design",
+      "label": "Design before code",
+      "goal": "Does the candidate sketch the classes, their responsibilities, the data kept in memory and the main flow before coding?",
+      "dimensions": [
+        "design",
+        "communication"
+      ],
+      "nudge": "Name the main classes and what each one owns, then say which one the entry point calls first.",
+      "minutes": 10
+    },
+    {
+      "id": "implementation",
+      "label": "Build",
+      "goal": "Does the pasted code implement the must-have features correctly, in separate well-named pieces?",
+      "dimensions": [
+        "working_code",
+        "code_quality"
+      ],
+      "nudge": "Get one feature working end to end first, with the simplest storage, before starting the next.",
+      "minutes": 55,
+      "expects": "code"
+    },
+    {
+      "id": "walkthrough",
+      "label": "Demo and edge cases",
+      "goal": "Can the candidate walk a sample run through their code and show how invalid input and failures are handled?",
+      "dimensions": [
+        "robustness"
+      ],
+      "nudge": "Walk one command through the code from the entry point, then tell me what happens with invalid input.",
+      "minutes": 10
+    },
+    {
+      "id": "extension",
+      "label": "Change request",
+      "goal": "Can the candidate add a new requirement with a small, local change, and say what they would improve with more time?",
+      "dimensions": [
+        "extensibility"
+      ],
+      "nudge": "Which classes would this change touch, and could you add it without editing the existing logic?",
+      "minutes": 10,
+      "expects": "code"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "requirements",
+      "label": "Requirement gathering",
+      "weight": 0.75,
+      "bar": {
+        "fresher": 2,
+        "mid": 3,
+        "senior": 3,
+        "staff": 3
+      },
+      "workOn": "Before coding, write the must-have features and one sample input and output for each."
+    },
+    {
+      "id": "design",
+      "label": "Design before code",
+      "weight": 1.25,
+      "bar": {
+        "fresher": 2,
+        "mid": 3,
+        "senior": 3,
+        "staff": 4
+      },
+      "workOn": "Spend the first ten minutes listing classes, what each owns and the main call flow; then code to that plan."
+    },
+    {
+      "id": "working_code",
+      "label": "Working features",
+      "weight": 1.5,
+      "bar": {
+        "fresher": 2,
+        "mid": 3,
+        "senior": 3,
+        "staff": 4
+      },
+      "workOn": "Practise timed builds: finish one feature end to end before starting the next, and keep it running at every step."
+    },
+    {
+      "id": "code_quality",
+      "label": "Code quality and structure",
+      "weight": 1.5,
+      "bar": {
+        "fresher": 2,
+        "mid": 3,
+        "senior": 3,
+        "staff": 4
+      },
+      "workOn": "Separate models, services and storage; keep methods short; and remove duplication before you call it done."
+    },
+    {
+      "id": "robustness",
+      "label": "Error handling and edge cases",
+      "weight": 1,
+      "bar": {
+        "fresher": 1,
+        "mid": 2,
+        "senior": 3,
+        "staff": 3
+      },
+      "workOn": "For each public method, decide what invalid input does and write that check first."
+    },
+    {
+      "id": "extensibility",
+      "label": "Extensibility",
+      "weight": 1.25,
+      "bar": {
+        "fresher": 1,
+        "mid": 2,
+        "senior": 3,
+        "staff": 4
+      },
+      "workOn": "After each practice build, add one new requirement and note which earlier choice made it easy or hard."
+    },
+    {
+      "id": "communication",
+      "label": "Communication",
+      "weight": 0.75,
+      "bar": {
+        "fresher": 2,
+        "mid": 3,
+        "senior": 3,
+        "staff": 3
+      },
+      "workOn": "Say what you will build next and what you are leaving out, at the start and every twenty minutes."
+    }
+  ],
+  "topics": [
+    {
+      "id": "requirements_scoping",
+      "label": "Requirements and scoping",
+      "area": "Planning",
+      "workOn": "Practise turning a problem statement into a short list of must-haves and explicit exclusions."
+    },
+    {
+      "id": "time_management",
+      "label": "Time management",
+      "area": "Planning",
+      "workOn": "Practise full timed builds with a plan: ten minutes design, most of the time coding, ten minutes checking."
+    },
+    {
+      "id": "incremental_delivery",
+      "label": "Building feature by feature",
+      "area": "Planning",
+      "workOn": "Build the thinnest working version first and extend it; never leave everything half done."
+    },
+    {
+      "id": "driver_and_demo",
+      "label": "Entry point and demo",
+      "area": "Planning",
+      "workOn": "Always include a main method or small script that exercises each feature with sample input."
+    },
+    {
+      "id": "entity_modeling",
+      "label": "Classes and responsibilities",
+      "area": "Design",
+      "workOn": "Practise picking the classes from a problem statement and giving each one clear job."
+    },
+    {
+      "id": "layering",
+      "label": "Separating models, services and storage",
+      "area": "Design",
+      "workOn": "Keep data classes, business rules and storage in different classes, joined by interfaces."
+    },
+    {
+      "id": "interface_design",
+      "label": "Interfaces and method signatures",
+      "area": "Design",
+      "workOn": "Define the service methods with real types before filling them in."
+    },
+    {
+      "id": "in_memory_storage",
+      "label": "In-memory storage",
+      "area": "Design",
+      "workOn": "Practise repositories backed by maps, with ids, lookups by more than one field, and no database."
+    },
+    {
+      "id": "data_structures",
+      "label": "Choosing data structures",
+      "area": "Design",
+      "workOn": "Pick the map, heap, queue or sorted structure each feature needs, and say why."
+    },
+    {
+      "id": "design_patterns",
+      "label": "Using patterns where they help",
+      "area": "Design",
+      "workOn": "Use strategy for rules that vary, state for lifecycles and factory for creation; skip patterns that add nothing."
+    },
+    {
+      "id": "extensibility",
+      "label": "Designing for change",
+      "area": "Design",
+      "workOn": "Put the rule most likely to change behind an interface from the start."
+    },
+    {
+      "id": "core_logic",
+      "label": "Getting the core logic right",
+      "area": "Implementation",
+      "workOn": "Trace the main feature by hand with sample input before moving on."
+    },
+    {
+      "id": "input_handling",
+      "label": "Parsing and validating input",
+      "area": "Implementation",
+      "workOn": "Validate at the boundary and keep parsing out of the business logic."
+    },
+    {
+      "id": "error_handling",
+      "label": "Errors and exceptions",
+      "area": "Implementation",
+      "workOn": "Use specific exceptions or result types with clear messages; never swallow an error silently."
+    },
+    {
+      "id": "edge_cases",
+      "label": "Edge cases",
+      "area": "Implementation",
+      "workOn": "List duplicates, missing ids, empty collections and limits before coding each feature."
+    },
+    {
+      "id": "concurrency",
+      "label": "Thread safety",
+      "area": "Implementation",
+      "workOn": "Know which shared structures need protecting and use the concurrent types of your language.",
+      "aliases": [
+        "multithreading",
+        "multi threading",
+        "concurrency"
+      ]
+    },
+    {
+      "id": "state_management",
+      "label": "Managing state and lifecycles",
+      "area": "Implementation",
+      "workOn": "Model statuses with an enum and put the allowed transitions in one place."
+    },
+    {
+      "id": "naming_readability",
+      "label": "Naming and readability",
+      "area": "Code quality",
+      "workOn": "Name classes and methods from the problem domain; a reader should follow the flow without comments."
+    },
+    {
+      "id": "modularity",
+      "label": "Small, focused methods and classes",
+      "area": "Code quality",
+      "workOn": "Split any method longer than a screen and any class with more than one reason to change."
+    },
+    {
+      "id": "duplication",
+      "label": "Avoiding duplication",
+      "area": "Code quality",
+      "workOn": "When you copy a block, stop and extract it."
+    },
+    {
+      "id": "testing",
+      "label": "Tests and self-checks",
+      "area": "Code quality",
+      "workOn": "Write a few assertions or unit tests for the core rules as you go.",
+      "aliases": [
+        "junit",
+        "pytest",
+        "tdd",
+        "unit testing"
+      ]
+    },
+    {
+      "id": "constants_config",
+      "label": "Constants and configuration",
+      "area": "Code quality",
+      "workOn": "Replace magic numbers and strings with named constants or constructor parameters."
+    },
+    {
+      "id": "java_fluency",
+      "label": "Java fluency",
+      "area": "Language",
+      "workOn": "Be able to write classes, interfaces, enums, collections and streams in Java without looking anything up.",
+      "language": "java",
+      "aliases": [
+        "java"
+      ]
+    },
+    {
+      "id": "java_project_structure",
+      "label": "Java project structure",
+      "area": "Language",
+      "workOn": "Practise laying out packages for models, services and repositories quickly.",
+      "language": "java"
+    },
+    {
+      "id": "python_fluency",
+      "label": "Python fluency",
+      "area": "Language",
+      "workOn": "Be able to write dataclasses, enums, abstract base classes and comprehensions in Python without looking anything up.",
+      "language": "python",
+      "aliases": [
+        "python"
+      ]
+    },
+    {
+      "id": "python_project_structure",
+      "label": "Python project structure",
+      "area": "Language",
+      "workOn": "Practise laying out modules for models, services and repositories, with type hints.",
+      "language": "python"
+    }
+  ],
+  "habits": [
+    {
+      "id": "clarified_scope_first",
+      "label": "Clarifies the problem before starting",
+      "kind": "good"
+    },
+    {
+      "id": "asked_sharp_questions",
+      "label": "Asks focused clarifying questions",
+      "kind": "good"
+    },
+    {
+      "id": "thought_aloud",
+      "label": "Explains their thinking as they go",
+      "kind": "good"
+    },
+    {
+      "id": "managed_time",
+      "label": "Keeps to time and moves on when a part is done",
+      "kind": "good"
+    },
+    {
+      "id": "built_on_hints",
+      "label": "Takes a hint or feedback and builds on it",
+      "kind": "good"
+    },
+    {
+      "id": "checked_own_work",
+      "label": "Checks their own answer for gaps before being asked",
+      "kind": "good"
+    },
+    {
+      "id": "skipped_clarification",
+      "label": "Starts without clarifying the problem",
+      "kind": "bad",
+      "fix": "Spend the first minutes on what it must do, the limits, and what is out of scope."
+    },
+    {
+      "id": "vague_questions",
+      "label": "Asks few or unfocused clarifying questions",
+      "kind": "bad",
+      "fix": "Ask questions whose answers change the solution: scale, users, limits, what can be dropped."
+    },
+    {
+      "id": "slow_to_start",
+      "label": "Takes long to reach a first workable approach",
+      "kind": "bad",
+      "fix": "State a simple first version within two minutes, then improve it out loud."
+    },
+    {
+      "id": "went_silent",
+      "label": "Thinks in long silences",
+      "kind": "bad",
+      "fix": "Say what you are weighing, even when it is half-formed."
+    },
+    {
+      "id": "rambled",
+      "label": "Gives long answers without a clear point",
+      "kind": "bad",
+      "fix": "Lead with the decision, then give one reason and stop."
+    },
+    {
+      "id": "overran_time",
+      "label": "Spends too long on one part and runs short later",
+      "kind": "bad",
+      "fix": "Set a time limit per phase and say when you are moving on."
+    },
+    {
+      "id": "gave_up_early",
+      "label": "Stops at the first obstacle instead of trying another route",
+      "kind": "bad",
+      "fix": "Name the obstacle, propose one way around it, and ask if that direction is useful."
+    },
+    {
+      "id": "ignored_hints",
+      "label": "Does not act on hints or feedback",
+      "kind": "bad",
+      "fix": "Repeat the hint back in your own words and change the answer because of it."
+    },
+    {
+      "id": "unsure_of_basics",
+      "label": "Hesitates on fundamentals the level expects",
+      "kind": "bad",
+      "fix": "Revise the basics of the topics marked weak before practising harder questions."
+    },
+    {
+      "id": "needed_heavy_prompting",
+      "label": "Needs heavy prompting to progress",
+      "kind": "bad",
+      "fix": "After each answer, say what you would look at next without waiting to be asked."
+    },
+    {
+      "id": "planned_before_coding",
+      "label": "Sketches the design before writing code",
+      "kind": "good"
+    },
+    {
+      "id": "working_version_early",
+      "label": "Gets a working version early and builds on it",
+      "kind": "good"
+    },
+    {
+      "id": "separated_concerns",
+      "label": "Keeps models, logic and storage apart",
+      "kind": "good"
+    },
+    {
+      "id": "validated_input",
+      "label": "Validates input and handles errors as they go",
+      "kind": "good"
+    },
+    {
+      "id": "included_demo",
+      "label": "Includes a runnable entry point that shows the features",
+      "kind": "good"
+    },
+    {
+      "id": "named_tradeoffs",
+      "label": "Says what was left out and what they would improve",
+      "kind": "good"
+    },
+    {
+      "id": "coded_without_design",
+      "label": "Starts coding without a design",
+      "kind": "bad",
+      "fix": "Write the class list and main flow as comments first, then fill them in."
+    },
+    {
+      "id": "everything_in_main",
+      "label": "Puts most of the logic in one class or the main method",
+      "kind": "bad",
+      "fix": "Move each rule into a service class and keep main for wiring and the demo only."
+    },
+    {
+      "id": "incomplete_features",
+      "label": "Leaves must-have features unfinished",
+      "kind": "bad",
+      "fix": "Rank the features, finish them in order, and cut scope out loud when time runs short."
+    },
+    {
+      "id": "over_engineered",
+      "label": "Builds abstractions before anything works",
+      "kind": "bad",
+      "fix": "Make the feature work with concrete classes, then introduce an interface where a second variant appears."
+    },
+    {
+      "id": "no_error_handling",
+      "label": "Skips validation and error handling",
+      "kind": "bad",
+      "fix": "Add the invalid-input check as the first lines of each public method."
+    },
+    {
+      "id": "hard_coded_values",
+      "label": "Hard-codes values that should be parameters",
+      "kind": "bad",
+      "fix": "Lift numbers and names into constants or constructor arguments."
+    },
+    {
+      "id": "copy_pasted_code",
+      "label": "Duplicates code instead of extracting it",
+      "kind": "bad",
+      "fix": "Extract a method the second time you write the same lines."
+    },
+    {
+      "id": "no_demo",
+      "label": "Provides no way to see the features working",
+      "kind": "bad",
+      "fix": "End with a main method or script that calls every feature with sample data."
+    },
+    {
+      "id": "poor_naming",
+      "label": "Uses unclear names",
+      "kind": "bad",
+      "fix": "Use the words of the problem statement for classes and methods."
+    },
+    {
+      "id": "ran_out_of_time",
+      "label": "Runs out of time before the core works",
+      "kind": "bad",
+      "fix": "Check the clock at each third of the time and drop optional features early."
+    },
+    {
+      "id": "language_gaps",
+      "label": "Unsure of their own language features",
+      "kind": "bad",
+      "fix": "Revise the Language topics in the skill map for the language you interview in."
+    }
+  ]
+}

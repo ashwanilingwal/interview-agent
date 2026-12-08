@@ -1,0 +1,713 @@
+[
+  {
+    "id": "dsa_pair_sum",
+    "round": "dsa",
+    "title": "Pair with a target sum",
+    "prompt": "Given a list of integers and a target number, return the positions of two different elements that add up to the target, or report that no such pair exists.",
+    "minLevel": "fresher",
+    "checklist": [
+      {
+        "id": "ps_clarify",
+        "phase": "understand",
+        "topic": "problem_clarification",
+        "fromLevel": "fresher",
+        "text": "Asks whether the list is sorted, can hold duplicates or negatives, and whether one answer or all are wanted"
+      },
+      {
+        "id": "ps_example",
+        "phase": "understand",
+        "topic": "examples_edge_cases",
+        "fromLevel": "fresher",
+        "text": "Works a small example and names the no-pair and fewer-than-two-elements cases"
+      },
+      {
+        "id": "ps_brute",
+        "phase": "approach",
+        "topic": "brute_force_first",
+        "fromLevel": "fresher",
+        "text": "States the check-every-pair solution and that it is quadratic"
+      },
+      {
+        "id": "ps_hash",
+        "phase": "approach",
+        "topic": "hashing",
+        "fromLevel": "fresher",
+        "text": "Improves to one pass with a map from value to position, looking up the needed complement"
+      },
+      {
+        "id": "ps_sorted",
+        "phase": "approach",
+        "topic": "two_pointers",
+        "fromLevel": "mid",
+        "text": "Mentions two pointers as the alternative when the input is sorted or may be sorted"
+      },
+      {
+        "id": "ps_code",
+        "phase": "implementation",
+        "topic": "hashing",
+        "fromLevel": "fresher",
+        "text": "Code checks for the complement before inserting the current value, so an element is not paired with itself"
+      },
+      {
+        "id": "ps_none",
+        "phase": "implementation",
+        "topic": "null_empty_handling",
+        "fromLevel": "fresher",
+        "text": "Code returns a clear result when there is no pair"
+      },
+      {
+        "id": "ps_trace",
+        "phase": "testing",
+        "topic": "dry_run",
+        "fromLevel": "fresher",
+        "text": "Traces the code with an example that includes a duplicate value"
+      },
+      {
+        "id": "ps_time",
+        "phase": "analysis",
+        "topic": "time_complexity",
+        "fromLevel": "fresher",
+        "text": "Gives linear time and linear extra space for the map solution, with the reason"
+      },
+      {
+        "id": "ps_followup",
+        "phase": "analysis",
+        "topic": "pattern_recognition",
+        "fromLevel": "mid",
+        "text": "Adapts it to return all pairs or to three numbers, and says how the cost changes"
+      }
+    ]
+  },
+  {
+    "id": "dsa_balanced_brackets",
+    "round": "dsa",
+    "title": "Balanced brackets",
+    "prompt": "Given a string containing round, square and curly brackets, decide whether every bracket is closed by the right kind in the right order.",
+    "minLevel": "fresher",
+    "checklist": [
+      {
+        "id": "bb_clarify",
+        "phase": "understand",
+        "topic": "problem_clarification",
+        "fromLevel": "fresher",
+        "text": "Asks whether other characters can appear and whether an empty string counts as balanced"
+      },
+      {
+        "id": "bb_example",
+        "phase": "understand",
+        "topic": "examples_edge_cases",
+        "fromLevel": "fresher",
+        "text": "Gives a nested valid case and invalid cases: wrong order, unclosed, extra closer"
+      },
+      {
+        "id": "bb_stack",
+        "phase": "approach",
+        "topic": "stack_queue",
+        "fromLevel": "fresher",
+        "text": "Chooses a stack: push openers, and on a closer the top must be the matching opener"
+      },
+      {
+        "id": "bb_why",
+        "phase": "approach",
+        "topic": "pattern_recognition",
+        "fromLevel": "mid",
+        "text": "Explains why counting alone fails when bracket kinds are mixed"
+      },
+      {
+        "id": "bb_code",
+        "phase": "implementation",
+        "topic": "stack_queue",
+        "fromLevel": "fresher",
+        "text": "Code maps each closer to its opener and compares with the popped item"
+      },
+      {
+        "id": "bb_empty_pop",
+        "phase": "implementation",
+        "topic": "null_empty_handling",
+        "fromLevel": "fresher",
+        "text": "Code handles a closer arriving when the stack is empty"
+      },
+      {
+        "id": "bb_leftover",
+        "phase": "implementation",
+        "topic": "off_by_one",
+        "fromLevel": "fresher",
+        "text": "Code returns false when openers are left on the stack at the end"
+      },
+      {
+        "id": "bb_trace",
+        "phase": "testing",
+        "topic": "dry_run",
+        "fromLevel": "fresher",
+        "text": "Traces a valid and an invalid string through the code"
+      },
+      {
+        "id": "bb_time",
+        "phase": "analysis",
+        "topic": "time_complexity",
+        "fromLevel": "fresher",
+        "text": "Gives linear time and linear space in the worst case"
+      },
+      {
+        "id": "bb_followup",
+        "phase": "analysis",
+        "topic": "pattern_recognition",
+        "fromLevel": "mid",
+        "text": "Handles a follow-up such as reporting the position of the first error"
+      }
+    ]
+  },
+  {
+    "id": "dsa_merge_intervals",
+    "round": "dsa",
+    "title": "Merge overlapping intervals",
+    "prompt": "Given a list of time intervals, each with a start and an end, merge all intervals that overlap and return the result.",
+    "minLevel": "fresher",
+    "checklist": [
+      {
+        "id": "mi_clarify",
+        "phase": "understand",
+        "topic": "problem_clarification",
+        "fromLevel": "fresher",
+        "text": "Asks whether the input is sorted and whether intervals that only touch at an endpoint count as overlapping"
+      },
+      {
+        "id": "mi_example",
+        "phase": "understand",
+        "topic": "examples_edge_cases",
+        "fromLevel": "fresher",
+        "text": "Works an example with one interval fully inside another, plus empty and single-interval inputs"
+      },
+      {
+        "id": "mi_sort",
+        "phase": "approach",
+        "topic": "intervals",
+        "fromLevel": "fresher",
+        "text": "Sorts by start, then walks once, extending the last merged interval or starting a new one"
+      },
+      {
+        "id": "mi_why",
+        "phase": "approach",
+        "topic": "sorting",
+        "fromLevel": "mid",
+        "text": "Explains why sorting makes one pass enough: only the last merged interval can overlap the next"
+      },
+      {
+        "id": "mi_code",
+        "phase": "implementation",
+        "topic": "intervals",
+        "fromLevel": "fresher",
+        "text": "Code extends the end using the maximum of both ends, not just the new end"
+      },
+      {
+        "id": "mi_inplace",
+        "phase": "implementation",
+        "topic": "naming_structure",
+        "fromLevel": "mid",
+        "text": "Code is clear about whether it changes the input or builds a new list"
+      },
+      {
+        "id": "mi_trace",
+        "phase": "testing",
+        "topic": "dry_run",
+        "fromLevel": "fresher",
+        "text": "Traces the contained-interval case through the code"
+      },
+      {
+        "id": "mi_edges",
+        "phase": "testing",
+        "topic": "off_by_one",
+        "fromLevel": "mid",
+        "text": "Checks the touching-endpoints case against the rule agreed at the start"
+      },
+      {
+        "id": "mi_time",
+        "phase": "analysis",
+        "topic": "time_complexity",
+        "fromLevel": "fresher",
+        "text": "Gives n log n time from the sort and says what extra space is used"
+      },
+      {
+        "id": "mi_followup",
+        "phase": "analysis",
+        "topic": "intervals",
+        "fromLevel": "senior",
+        "text": "Handles inserting one interval into an already merged list in linear time"
+      }
+    ]
+  },
+  {
+    "id": "dsa_longest_unique_substring",
+    "round": "dsa",
+    "title": "Longest stretch without repeats",
+    "prompt": "Given a string, find the length of the longest run of consecutive characters in which no character appears twice.",
+    "minLevel": "mid",
+    "checklist": [
+      {
+        "id": "lu_clarify",
+        "phase": "understand",
+        "topic": "problem_clarification",
+        "fromLevel": "fresher",
+        "text": "Asks about the character set, case sensitivity and whether the length or the substring is wanted"
+      },
+      {
+        "id": "lu_example",
+        "phase": "understand",
+        "topic": "examples_edge_cases",
+        "fromLevel": "fresher",
+        "text": "Works an example and names the empty string and all-same-character cases"
+      },
+      {
+        "id": "lu_brute",
+        "phase": "approach",
+        "topic": "brute_force_first",
+        "fromLevel": "fresher",
+        "text": "States the check-every-substring solution and its cost"
+      },
+      {
+        "id": "lu_window",
+        "phase": "approach",
+        "topic": "sliding_window",
+        "fromLevel": "mid",
+        "text": "Uses a window that grows on the right and shrinks from the left when a repeat enters"
+      },
+      {
+        "id": "lu_jump",
+        "phase": "approach",
+        "topic": "hashing",
+        "fromLevel": "senior",
+        "text": "Stores the last position of each character so the left edge can jump instead of stepping"
+      },
+      {
+        "id": "lu_code",
+        "phase": "implementation",
+        "topic": "sliding_window",
+        "fromLevel": "mid",
+        "text": "Code never moves the left edge backwards when it meets an old occurrence outside the window"
+      },
+      {
+        "id": "lu_update",
+        "phase": "implementation",
+        "topic": "off_by_one",
+        "fromLevel": "mid",
+        "text": "Code computes the window length correctly and updates the best after each step"
+      },
+      {
+        "id": "lu_trace",
+        "phase": "testing",
+        "topic": "dry_run",
+        "fromLevel": "fresher",
+        "text": "Traces an input where the repeated character is not at the window start"
+      },
+      {
+        "id": "lu_time",
+        "phase": "analysis",
+        "topic": "amortised_analysis",
+        "fromLevel": "mid",
+        "text": "Explains why it is linear: each character enters and leaves the window at most once"
+      },
+      {
+        "id": "lu_space",
+        "phase": "analysis",
+        "topic": "space_complexity",
+        "fromLevel": "mid",
+        "text": "Gives space as bounded by the character set, not the string length"
+      }
+    ]
+  },
+  {
+    "id": "dsa_top_k_frequent",
+    "round": "dsa",
+    "title": "Most frequent items",
+    "prompt": "Given a list of words and a number k, return the k words that appear most often.",
+    "minLevel": "mid",
+    "checklist": [
+      {
+        "id": "tk_clarify",
+        "phase": "understand",
+        "topic": "problem_clarification",
+        "fromLevel": "fresher",
+        "text": "Asks how ties are broken, whether the order of the result matters, and whether k can exceed the number of distinct words"
+      },
+      {
+        "id": "tk_example",
+        "phase": "understand",
+        "topic": "examples_edge_cases",
+        "fromLevel": "fresher",
+        "text": "Works an example that includes a tie"
+      },
+      {
+        "id": "tk_count",
+        "phase": "approach",
+        "topic": "hashing",
+        "fromLevel": "fresher",
+        "text": "Counts occurrences with a map first"
+      },
+      {
+        "id": "tk_sort",
+        "phase": "approach",
+        "topic": "sorting",
+        "fromLevel": "fresher",
+        "text": "Gives the sort-by-count solution and its cost"
+      },
+      {
+        "id": "tk_heap",
+        "phase": "approach",
+        "topic": "heap",
+        "fromLevel": "mid",
+        "text": "Improves with a size-k min-heap, or bucket by count, and says when that is better than sorting"
+      },
+      {
+        "id": "tk_code",
+        "phase": "implementation",
+        "topic": "heap",
+        "fromLevel": "mid",
+        "text": "Code keeps the heap at size k and uses a comparator that matches the tie rule"
+      },
+      {
+        "id": "tk_order",
+        "phase": "implementation",
+        "topic": "naming_structure",
+        "fromLevel": "mid",
+        "text": "Code returns the result in the order that was agreed"
+      },
+      {
+        "id": "tk_trace",
+        "phase": "testing",
+        "topic": "dry_run",
+        "fromLevel": "fresher",
+        "text": "Traces the tie case through the code"
+      },
+      {
+        "id": "tk_time",
+        "phase": "analysis",
+        "topic": "time_complexity",
+        "fromLevel": "mid",
+        "text": "Gives n log k for the heap version and compares it with n log n"
+      },
+      {
+        "id": "tk_followup",
+        "phase": "analysis",
+        "topic": "heap",
+        "fromLevel": "senior",
+        "text": "Discusses a stream of words where counts keep changing, and what breaks in the heap approach"
+      }
+    ]
+  },
+  {
+    "id": "dsa_count_islands",
+    "round": "dsa",
+    "title": "Count connected regions",
+    "prompt": "Given a grid of land and water cells, count the separate pieces of land, where cells connect up, down, left and right.",
+    "minLevel": "mid",
+    "checklist": [
+      {
+        "id": "ci_clarify",
+        "phase": "understand",
+        "topic": "problem_clarification",
+        "fromLevel": "fresher",
+        "text": "Asks whether diagonals connect, how big the grid can be, and whether the grid may be modified"
+      },
+      {
+        "id": "ci_example",
+        "phase": "understand",
+        "topic": "examples_edge_cases",
+        "fromLevel": "fresher",
+        "text": "Works an example and names the empty grid, all-water and all-land cases"
+      },
+      {
+        "id": "ci_model",
+        "phase": "approach",
+        "topic": "graph_traversal",
+        "fromLevel": "mid",
+        "text": "Treats the grid as a graph and counts how many traversals have to be started"
+      },
+      {
+        "id": "ci_visited",
+        "phase": "approach",
+        "topic": "graph_traversal",
+        "fromLevel": "mid",
+        "text": "Says how cells are marked visited: in place or in a separate structure"
+      },
+      {
+        "id": "ci_code",
+        "phase": "implementation",
+        "topic": "matrix",
+        "fromLevel": "mid",
+        "text": "Code checks bounds before reading a neighbour and visits each cell once"
+      },
+      {
+        "id": "ci_mark",
+        "phase": "implementation",
+        "topic": "graph_traversal",
+        "fromLevel": "mid",
+        "text": "Code marks a cell visited when it is added, not when it is processed, so it is not queued twice"
+      },
+      {
+        "id": "ci_trace",
+        "phase": "testing",
+        "topic": "dry_run",
+        "fromLevel": "fresher",
+        "text": "Traces a small grid with two regions"
+      },
+      {
+        "id": "ci_stack",
+        "phase": "testing",
+        "topic": "recursion",
+        "fromLevel": "senior",
+        "text": "Raises stack depth for a large all-land grid with recursion and offers an iterative version"
+      },
+      {
+        "id": "ci_time",
+        "phase": "analysis",
+        "topic": "time_complexity",
+        "fromLevel": "mid",
+        "text": "Gives time proportional to the number of cells, and the worst-case space"
+      },
+      {
+        "id": "ci_followup",
+        "phase": "analysis",
+        "topic": "union_find",
+        "fromLevel": "senior",
+        "text": "For cells turning into land one at a time, proposes union-find"
+      }
+    ]
+  },
+  {
+    "id": "dsa_min_coins",
+    "round": "dsa",
+    "title": "Fewest coins for an amount",
+    "prompt": "Given coin values that can each be used any number of times and a target amount, find the smallest number of coins that make the amount, or report that it cannot be made.",
+    "minLevel": "mid",
+    "checklist": [
+      {
+        "id": "mc_clarify",
+        "phase": "understand",
+        "topic": "problem_clarification",
+        "fromLevel": "fresher",
+        "text": "Asks about the size of the amount, whether a coin of value one always exists, and what to return when impossible"
+      },
+      {
+        "id": "mc_example",
+        "phase": "understand",
+        "topic": "examples_edge_cases",
+        "fromLevel": "fresher",
+        "text": "Finds an example where always taking the largest coin gives the wrong answer"
+      },
+      {
+        "id": "mc_greedy",
+        "phase": "approach",
+        "topic": "greedy",
+        "fromLevel": "mid",
+        "text": "Explains why greedy fails for arbitrary coin values"
+      },
+      {
+        "id": "mc_state",
+        "phase": "approach",
+        "topic": "dp_1d",
+        "fromLevel": "mid",
+        "text": "Defines the state in words: the fewest coins for each amount up to the target"
+      },
+      {
+        "id": "mc_recurrence",
+        "phase": "approach",
+        "topic": "dp_1d",
+        "fromLevel": "mid",
+        "text": "States the recurrence: one more than the best of amount minus each coin"
+      },
+      {
+        "id": "mc_code",
+        "phase": "implementation",
+        "topic": "dp_1d",
+        "fromLevel": "mid",
+        "text": "Code fills amounts in increasing order with a clear \"not reachable\" value"
+      },
+      {
+        "id": "mc_overflow",
+        "phase": "implementation",
+        "topic": "off_by_one",
+        "fromLevel": "senior",
+        "text": "The \"not reachable\" value cannot overflow or be mistaken for a real answer"
+      },
+      {
+        "id": "mc_trace",
+        "phase": "testing",
+        "topic": "dry_run",
+        "fromLevel": "fresher",
+        "text": "Traces the table for a small amount, including an unreachable one"
+      },
+      {
+        "id": "mc_time",
+        "phase": "analysis",
+        "topic": "time_complexity",
+        "fromLevel": "mid",
+        "text": "Gives time as amount times number of coins, and linear space"
+      },
+      {
+        "id": "mc_followup",
+        "phase": "analysis",
+        "topic": "dp_1d",
+        "fromLevel": "senior",
+        "text": "Adapts it to count the number of ways, or to return which coins were used"
+      }
+    ]
+  },
+  {
+    "id": "dsa_task_order",
+    "round": "dsa",
+    "title": "Order tasks with dependencies",
+    "prompt": "Given a set of tasks and pairs saying one task must finish before another, return an order in which all tasks can be done, or report that it is impossible.",
+    "minLevel": "senior",
+    "checklist": [
+      {
+        "id": "to_clarify",
+        "phase": "understand",
+        "topic": "problem_clarification",
+        "fromLevel": "fresher",
+        "text": "Asks whether any valid order is acceptable and how tasks with no dependencies are given"
+      },
+      {
+        "id": "to_cycle",
+        "phase": "understand",
+        "topic": "examples_edge_cases",
+        "fromLevel": "mid",
+        "text": "Recognises that a dependency cycle is what makes it impossible"
+      },
+      {
+        "id": "to_model",
+        "phase": "approach",
+        "topic": "graph_traversal",
+        "fromLevel": "mid",
+        "text": "Models tasks as a directed graph with an adjacency list"
+      },
+      {
+        "id": "to_topo",
+        "phase": "approach",
+        "topic": "topological_sort",
+        "fromLevel": "mid",
+        "text": "Chooses in-degree counting with a queue, or depth-first search with three states"
+      },
+      {
+        "id": "to_detect",
+        "phase": "approach",
+        "topic": "topological_sort",
+        "fromLevel": "senior",
+        "text": "Explains how the chosen method detects a cycle"
+      },
+      {
+        "id": "to_code",
+        "phase": "implementation",
+        "topic": "topological_sort",
+        "fromLevel": "mid",
+        "text": "Code lowers in-degrees as tasks are taken and queues those that reach zero"
+      },
+      {
+        "id": "to_result",
+        "phase": "implementation",
+        "topic": "null_empty_handling",
+        "fromLevel": "mid",
+        "text": "Code reports impossible when fewer tasks were ordered than exist"
+      },
+      {
+        "id": "to_trace",
+        "phase": "testing",
+        "topic": "dry_run",
+        "fromLevel": "fresher",
+        "text": "Traces a small graph, then the same graph with a cycle added"
+      },
+      {
+        "id": "to_time",
+        "phase": "analysis",
+        "topic": "time_complexity",
+        "fromLevel": "mid",
+        "text": "Gives time and space linear in tasks plus dependencies"
+      },
+      {
+        "id": "to_followup",
+        "phase": "analysis",
+        "topic": "graph_traversal",
+        "fromLevel": "senior",
+        "text": "Extends it to tasks that can run in parallel: the fewest rounds needed"
+      }
+    ]
+  },
+  {
+    "id": "dsa_running_median",
+    "round": "dsa",
+    "title": "Median of a growing list",
+    "prompt": "Numbers arrive one at a time. Design a structure that can add a number and report the median of everything seen so far, both quickly.",
+    "minLevel": "senior",
+    "checklist": [
+      {
+        "id": "rm_clarify",
+        "phase": "understand",
+        "topic": "problem_clarification",
+        "fromLevel": "fresher",
+        "text": "Asks how often each operation is called and how the median is defined for an even count"
+      },
+      {
+        "id": "rm_example",
+        "phase": "understand",
+        "topic": "examples_edge_cases",
+        "fromLevel": "fresher",
+        "text": "Works a short sequence and names the no-numbers-yet case"
+      },
+      {
+        "id": "rm_simple",
+        "phase": "approach",
+        "topic": "brute_force_first",
+        "fromLevel": "fresher",
+        "text": "Gives the keep-sorted-list solution and the cost of each insert"
+      },
+      {
+        "id": "rm_heaps",
+        "phase": "approach",
+        "topic": "heap",
+        "fromLevel": "mid",
+        "text": "Uses two heaps: a max-heap for the lower half and a min-heap for the upper half"
+      },
+      {
+        "id": "rm_invariant",
+        "phase": "approach",
+        "topic": "heap",
+        "fromLevel": "senior",
+        "text": "States the invariants: sizes differ by at most one and every lower value is at most every upper value"
+      },
+      {
+        "id": "rm_code",
+        "phase": "implementation",
+        "topic": "heap",
+        "fromLevel": "mid",
+        "text": "Code rebalances after each insert so the invariants hold"
+      },
+      {
+        "id": "rm_even",
+        "phase": "implementation",
+        "topic": "off_by_one",
+        "fromLevel": "mid",
+        "text": "Code handles even and odd counts and avoids overflow when averaging two values"
+      },
+      {
+        "id": "rm_trace",
+        "phase": "testing",
+        "topic": "dry_run",
+        "fromLevel": "fresher",
+        "text": "Traces several inserts, including one that forces a rebalance"
+      },
+      {
+        "id": "rm_time",
+        "phase": "analysis",
+        "topic": "time_complexity",
+        "fromLevel": "mid",
+        "text": "Gives logarithmic insert and constant-time median"
+      },
+      {
+        "id": "rm_followup",
+        "phase": "analysis",
+        "topic": "heap",
+        "fromLevel": "senior",
+        "text": "Discusses a sliding window of the last k numbers and why removal makes heaps harder"
+      }
+    ]
+  }
+]
