@@ -118,3 +118,7 @@ evidence are kept. Delete the folder to start over.
 
 `AGENTS.md` describes the code layout and the rules the code follows. Run the tests with
 `uv run pytest`.
+
+## Licence
+
+MIT. See `LICENSE`.

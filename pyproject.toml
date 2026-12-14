@@ -4,6 +4,8 @@ version = "0.2.0"
 description = "Local interview-practice engine exposed as a stdio MCP server"
 readme = "README.md"
 requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = ["mcp>=2,<3"]
 
 [project.scripts]
