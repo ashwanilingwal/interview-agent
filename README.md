@@ -15,7 +15,7 @@ You need Python 3.11 or newer and [uv](https://docs.astral.sh/uv/getting-started
 Clone the repository and install its dependencies:
 
 ```bash
-git clone <repo-url> interview-agent
+git clone https://github.com/ashwanilingwal/interview-agent.git
 ```
 
 ```bash
